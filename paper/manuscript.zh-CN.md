@@ -369,4 +369,4 @@ $$
 
 据实验发起者回顾，项目始于其向 ChatGPT 提出的一项开放式要求，希望模型自主开展数学研究。ChatGPT 自主检索文献、选定树的 Wiener 指数极值问题，并完成初步分类。Gemini 审查了初稿，随后 ChatGPT 修订证明、梳理与已有文献的关系，并修订了适用于任意固定 $k$ 的阈值算法。
 
-交给 Codex 的修订稿已经包含 $k=6,7,8$ 的完整极值分类、$k=6,\ldots,12$ 的七个阈值 $14,16,20,20,26,26,34$，以及用于枚举和交叉核验的两份 Python 程序。Codex 在此基础上推导了适用于所有 $k\ge8$ 的统一闭式，证明了 $k\ge12$ 时阈值前一阶的极值结构分类，扩展了数值交叉核验，并编写了 Lean 形式化证明。发起者组织各阶段的研究、提出形式化验证要求并决定公开发布。数学结果可以通过[固定版本的证明源码](https://github.com/zilie1/wiener-threshold/tree/64cd2ec04a655cdb59813b5202a4750465ad6566)和[公开验证记录](https://github.com/zilie1/wiener-threshold/actions/runs/45981185505)独立复核。
+交给 Codex 的修订稿已经包含 $k=6,7,8$ 的完整极值分类、$k=6,\ldots,12$ 的七个阈值 $14,16,20,20,26,26,34$，以及用于枚举和交叉核验的两份 Python 程序。Codex 在此基础上推导了适用于所有 $k\ge8$ 的统一闭式，证明了 $k\ge12$ 时阈值前一阶的极值结构分类，扩展了数值交叉核验，并编写了 Lean 形式化证明。发起者组织各阶段的研究、提出形式化验证要求并决定公开发布。数学结果可以通过[固定版本的证明源码](https://github.com/YoumuKonpakuuz/wiener-threshold/tree/64cd2ec04a655cdb59813b5202a4750465ad6566)和[公开验证记录](https://github.com/YoumuKonpakuuz/wiener-threshold/actions/runs/45981185505)独立复核。
