@@ -1,10 +1,12 @@
 # The sharp Wiener threshold for balanced double brooms
 
-[中文说明](README.zh-CN.md) · [Paper (PDF)](paper/manuscript.pdf) · [Experiment record](EXPERIMENT.md)
+[中文说明](README.zh-CN.md) · [alphaXiv preprint (AI Track)](https://www.alphaxiv.org/abs/2611.balanced-double-brooms-wiener-index) · [Paper (PDF)](paper/manuscript.pdf) · [Experiment record](EXPERIMENT.md)
 
 Among all trees with a given number of vertices and a given diameter, which tree has the largest sum of distances between pairs of vertices? This repository gives an exact threshold for the balanced double broom, together with a paper, a Lean proof and two ways to check the results locally.
 
-The project began as an experiment in AI-assisted mathematics. A human supplied a draft with the research question, several exact cases and two enumeration programs, then asked an AI to extend the work and formalise the results. The [experiment record](EXPERIMENT.md) describes the starting material and the subsequent work. This is a research manuscript shared for independent scrutiny.
+According to the human coordinator, the experiment began with an open-ended request to ChatGPT to conduct mathematical research. ChatGPT searched the literature, chose the extremal-tree problem and obtained an initial classification. Gemini reviewed the draft. ChatGPT then revised the proofs, clarified the relation to earlier work and refined the threshold algorithm for arbitrary fixed $k$.
+
+The draft handed to Codex already classified the extremal trees for $k=6,7,8$, gave seven thresholds through $k=12$ and included two Python programs. From that starting point, Codex derived the closed form for all $k\ge8$, classified the extremal trees one order below the threshold for $k\ge12$, extended the numerical checks and wrote the Lean proof. The coordinator organised the handoffs, requested formal verification and decided to publish. [Experiment record](EXPERIMENT.md)
 
 ## The theorem
 

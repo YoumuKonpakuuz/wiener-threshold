@@ -1,10 +1,12 @@
 # 平衡双扫帚树的 Wiener 指数精确阈值
 
-[English](README.md) · [中文论文](paper/manuscript.zh-CN.md) · [英文 PDF](paper/manuscript.pdf)
+[English](README.md) · [alphaXiv 预印本（AI Track）](https://www.alphaxiv.org/abs/2611.balanced-double-brooms-wiener-index) · [中文论文](paper/manuscript.zh-CN.md) · [英文 PDF](paper/manuscript.pdf)
 
 固定一棵树的顶点数和直径，怎样让所有顶点对之间的距离之和最大？本项目给出了平衡双扫帚从哪一阶开始持续成为唯一最优解的精确答案，也公开了论文、Lean 证明和可复算的枚举程序。
 
-这份工作源于一次 AI 数学研究实验。人提供了一份已有研究问题、若干精确结果和两份枚举程序的稿件，并提出继续研究、改进论文和进行 Lean 验证的要求。读者可以逐项核对初稿已有的结果、AI 后来推进的部分，以及机器实际检验的命题。[实验记录](EXPERIMENT.md)
+据发起者回顾，最初的要求是请 ChatGPT 自主开展数学研究，没有指定题目。ChatGPT 检索文献，选定树的 Wiener 指数极值问题，并完成初步分类。Gemini 审查初稿后，ChatGPT 修订了证明，梳理了与前人工作的关系，并完善了适用于任意固定 $k$ 的阈值算法。
+
+交给 Codex 的稿件已经包含 $k=6,7,8$ 的极值树分类、从 $k=6$ 到 $12$ 的七个阈值，以及两份 Python 程序。Codex 在此基础上推导了适用于所有 $k\ge8$ 的统一闭式，证明了 $k\ge12$ 时阈值前一阶的极值树分类，扩展了数值核验，并编写了 Lean 形式化证明。发起者组织各阶段的工作，提出形式化验证要求，并决定公开发布。[实验记录](EXPERIMENT.md)
 
 ## 数学结论
 

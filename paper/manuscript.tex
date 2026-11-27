@@ -1,4 +1,5 @@
 \documentclass[12pt]{amsart}
+% Published preprint (alphaXiv AI Track, v1): https://www.alphaxiv.org/abs/2611.balanced-double-brooms-wiener-index
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=1in]{geometry}
@@ -304,7 +305,24 @@ isometry is equivalent to unrooted graph isomorphism. Lean checks the
 finite end-shape certificates. The supplement includes the source and
 instructions for replaying the proofs and auditing their logical dependencies.
 
-\paragraph{Research provenance} The project initiator supplied a draft containing the finite classifications for \(k=6,7,8\), enumeration and checking code, a threshold algorithm and numerical values through \(k=12\), and asked how far an AI system could develop and verify these results. OpenAI's Codex subsequently developed the branch comparisons, revised the exposition, extended the computational checks and wrote the Lean proofs. The paper and its sources are shared as an open research note for independent scrutiny.
+\paragraph{Research provenance and contributions}
+The human coordinator describes the early stages as follows. In response to an
+open-ended request to conduct mathematical research autonomously, ChatGPT
+searched the literature, chose the extremal-tree problem and obtained an
+initial classification. Gemini reviewed the draft. ChatGPT then revised the
+proofs, the account of prior work and the algorithm for a general fixed \(k\).
+
+The revised draft supplied to Codex already contained the complete
+classifications for \(k=6,7,8\), the seven thresholds \(14,16,20,20,26,26,34\)
+for \(k=6,\ldots,12\), and two Python programs for enumeration and checking.
+Starting from that draft, OpenAI Codex derived the closed form for all
+\(k\ge8\), established the extremal configurations at the preceding order
+for \(k\ge12\), extended the numerical cross-checks, and wrote the Lean
+formalisation. The coordinator organised the work across systems, requested
+formal verification and decided to publish. The
+\href{https://github.com/zilie1/wiener-threshold/tree/64cd2ec04a655cdb59813b5202a4750465ad6566}{versioned proof sources}
+and \href{https://github.com/zilie1/wiener-threshold/actions/runs/45981185505}{verification run}
+allow independent checks of the mathematical output.
 
 \begin{thebibliography}{12}
 \bibitem{plesnik} J.~Plesn\'ik, On the sum of all distances in a graph or digraph, \href{https://doi.org/10.1002/jgt.3190080102}{\emph{J. Graph Theory}} \textbf{8} (1984), 1--21.
