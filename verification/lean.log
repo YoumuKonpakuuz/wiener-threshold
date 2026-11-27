@@ -1,0 +1,98 @@
+Local verification from a clean copy of the published sources.
+Command run from lean/  python verify.py
+Build timings and intermediate build steps omitted.
+
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+$ lake build
+Build completed successfully (68 jobs).
+$ lake env lean Audit.lean
+Wiener.Paper.exact_threshold | [propext, Classical.choice, Quot.sound]
+Wiener.PublishedBoundary.complete_boundary | [propext, Classical.choice, Quot.sound]
+Wiener.Paper.fixed_diameter_reentry | [propext, Classical.choice, Quot.sound]
+Wiener.Paper.all_diameters_status | [propext, Classical.choice, Quot.sound]
+Wiener.Exceptions.exceptional_winners | [propext, Classical.choice, Quot.sound]
+Wiener.Exceptions.distinct_winners | [propext, Classical.choice, Quot.sound]
+Wiener.Exceptions.optimal_score | [propext, Classical.choice, Quot.sound]
+Wiener.Exceptions.all_other_diameters | [propext, Classical.choice, Quot.sound]
+Wiener.Exceptions.uniqueness_iff | [propext, Classical.choice, Quot.sound]
+Wiener.Exceptions.broom_value | [propext, Classical.choice, Quot.sound]
+Wiener.Exceptions.broom_polynomial | [propext, Classical.choice, Quot.sound]
+Wiener.Example75.order99 | [propext, Classical.choice, Quot.sound]
+Wiener.Example75.order100 | [propext, Classical.choice, Quot.sound]
+Wiener.Example75.order101 | [propext, Classical.choice, Quot.sound]
+Wiener.Example75.tied_unique_beaten | [propext, Classical.choice, Quot.sound]
+Wiener.Trees.Tree.affine_gap | [propext, Classical.choice, Quot.sound]
+Wiener.Ends.maximum_slope | [propext, Classical.choice, Quot.sound]
+Wiener.Centre.maximal_canonical | [propext, Classical.choice, Quot.sound]
+Wiener.Trees.Tree.graph_distance | [propext, Classical.choice, Quot.sound]
+Wiener.Trees.Tree.iso_iff_graph_iso | [propext, Classical.choice, Quot.sound]
+Wiener.Trees.Tree.maximises_wiener_iff | [propext, Quot.sound]
+Wiener.Finite.realise | [propext, Classical.choice, Quot.sound]
+$ lake env leanchecker -v Wiener
+replaying Wiener
+replaying Wiener.Window
+replaying Wiener.WienerIndex
+replaying Wiener.VerifiedWindows
+replaying Wiener.Uniform
+replaying Wiener.Trees
+replaying Wiener.Ties
+replaying Wiener.Threshold
+replaying Wiener.Tail
+replaying Wiener.Status
+replaying Wiener.SmallTies
+replaying Wiener.SmallGlobal
+replaying Wiener.SmallFork
+replaying Wiener.SmallEnd
+replaying Wiener.SimpleEnds
+replaying Wiener.RootLeaf
+replaying Wiener.Reroot
+replaying Wiener.Relocate
+replaying Wiener.Reindex
+replaying Wiener.Reentry
+replaying Wiener.PublishedBoundary
+replaying Wiener.Peripheral
+replaying Wiener.Optimum
+replaying Wiener.Metric
+replaying Wiener.Merge
+replaying Wiener.Leaves
+replaying Wiener.Isometry
+replaying Wiener.Initial
+replaying Wiener.Graph
+replaying Wiener.ForkMoment
+replaying Wiener.Fork
+replaying Wiener.FiniteDP
+replaying Wiener.ExtremalFork
+replaying Wiener.ExceptionShapes
+replaying Wiener.Exceptions
+replaying Wiener.Example75
+replaying Wiener.Example101
+replaying Wiener.Ends
+replaying Wiener.EndMove
+replaying Wiener.EndMerge
+replaying Wiener.EndMaximum
+replaying Wiener.EndCheckUnique
+replaying Wiener.EndCheck
+replaying Wiener.EndCases.K9
+replaying Wiener.EndCases.K8
+replaying Wiener.EndCases.K7
+replaying Wiener.EndCases.K6
+replaying Wiener.EndCases.K5
+replaying Wiener.EndCases.K4
+replaying Wiener.EndCases.K3
+replaying Wiener.EndCases.K17
+replaying Wiener.EndCases.K15
+replaying Wiener.EndCases.K14
+replaying Wiener.EndCases.K13
+replaying Wiener.EndCases.K12
+replaying Wiener.EndCases.K11
+replaying Wiener.EndCases.K10
+replaying Wiener.EndBounds
+replaying Wiener.Diameter
+replaying Wiener.Centre
+replaying Wiener.Brooms
+replaying Wiener.Bridge
+replaying Wiener.BoundaryCount
+replaying Wiener.Boundary
+replaying Wiener.AllThresholds
+replaying Wiener.Affine
+Source build, dependency audit, and kernel replay passed.

@@ -1,0 +1,27 @@
+Permissions for the wiener-threshold research materials
+
+To the extent that contributors hold the applicable rights, the following
+licenses apply to their original contributions in this repository.
+
+Code and build configuration
+
+The Lean sources, Python programs, dependency specifications, GitHub Actions
+workflow and other build configuration are available under the MIT No
+Attribution License (MIT-0). See LICENSES/MIT-0.txt.
+
+Research text and data
+
+The original paper (including its LaTeX sources, PDF and Chinese text),
+documentation, tables, numerical data and verification logs are available
+under Creative Commons Attribution 4.0 International (CC BY 4.0).
+See LICENSES/CC-BY-4.0.txt. Code in the articles and documentation may
+also be used under MIT-0.
+
+For attribution, credit the project by title, "The sharp threshold for
+balanced double brooms among trees of prescribed diameter", and link to
+the version used. Include the license link and indicate modifications as
+required by CC BY 4.0. No individual name is requested for attribution.
+
+Cited works and third-party material retain their own terms. External
+software, including Lean and NetworkX, is distributed by its respective
+projects under their own licenses.

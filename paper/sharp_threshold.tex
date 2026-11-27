@@ -1,0 +1,161 @@
+\section{The sharp threshold and the trees at the transition}
+\label{sec:sharp}
+
+Write \(m=\lfloor k/2\rfloor\) and
+\[
+ n_0=1+2\left\lfloor\frac{(m+2)^2}{4}\right\rfloor .
+\]
+For the operation of Proposition~\ref{prop:split}, an end with \(m\) extra leaves in a double broom has a support vertex carrying
+\(m+1\) leaves, counting the diametral endpoint. To \emph{split this end},
+replace that support vertex and its leaves by two support vertices adjacent
+to its inward neighbour, carrying \(\lfloor m/2\rfloor\) and
+\(\lceil m/2\rceil\) leaves. This is the triple-broom construction used
+in~\cite{boro}.
+
+\begin{theorem}\label{thm:sharp-large}
+For every \(k\ge24\), \(N_*(k)=n_0+1\). At order \(n_0\), the extremal
+isomorphism classes are exactly the balanced double broom and the trees
+obtained from it by splitting any nonempty subset of the ends having
+\(m\) extra leaves. There are two classes for even \(k\) and three for odd
+\(k\).
+\end{theorem}
+
+\begin{proof}
+Throughout let \(n\ge n_0\), \(r=k-1\), \(d=n-k\), so that
+\(m\ge12\) and \(r\le2m\). Since \(n_0\ge (m+2)^2/2\) and \(k\le2m+1\),
+\begin{equation}\label{eq:long-at-transition}
+ d-2\ge m^2/2-1>4m\ge2r.
+\end{equation}
+We may therefore use the two rooted ends of Theorem~\ref{thm:ends}.
+In an end, the vertices supporting leaves are precisely the vertices at
+depth \(r-1\). Call an end \emph{simple} if it has just one such vertex.
+With every leaf at depth \(r\), a simple end consists of a path to its
+support and the leaves at that support.
+
+\smallskip
+\noindent\emph{A necessary inequality at a fork.}
+Suppose an extremal tree has a nonsimple end. Remove the leaves of that
+end and take a deepest vertex \(x\) with at least two children in the
+remaining rooted tree. Select two of its child branches. Each follows a
+path to a single support, with \(t_1,t_2\ge1\) leaves on the respective
+supports in the original tree. Their leaves lie at the same distance
+\(p\ge2\) from \(x\). Put \(u=p-1\) and \(s=t_1+t_2\).
+
+Apply the broom relocation of~\cite[preprint, Definition~2.2]{boro}:
+remove the second branch and reattach its \(u+t_2\) vertices as leaves
+of the first support. All leaves of the modified end remain at depth
+\(r\); joining to the opposite end preserves the diameter and the order.
+To keep track of equality we compute the change by edge cuts. The
+branch with \(t_i\) leaves contributes
+\(t_i f_n(1)+\sum_{j=1}^u f_n(t_i+j)\), where \(f_n(z)=z(n-z)\).
+The merged branch has \(s+u\) leaves, and the cuts outside the branches
+are unchanged. Its gain over the original tree is
+\begin{align*}
+ &u f_n(1)+\sum_{j=1}^u\{f_n(s+u+j)-f_n(t_1+j)-f_n(t_2+j)\}\\
+ &\hspace{10mm}=\frac{u}{6}
+ \{3n(u+1)-5-12t_1t_2-12su-10u^2-3u\}\le0 .
+\end{align*}
+Let \(\delta_s\in\{0,1\}\) be the parity of \(s\) and
+\(A_s=(s-2)^2-\delta_s\). Using \(4t_1t_2\le s^2-\delta_s\) gives
+\begin{equation}\label{eq:fork-bound}
+ n\le C(s,p):=\frac{A_s}{p}+4(s-2)+\frac{10p+7}{3}.
+\end{equation}
+Equality requires the two leaf counts to differ by at most one.
+
+Choose a diametral path \(P\) from a leaf of the first selected branch to
+the opposite end, indexing its vertices from \(v_0\) in the first branch
+to \(v_d\) in the opposite end. In the selected branches, the first
+has \(t_1-1\) vertices outside \(P\) and the second has \(u+t_2\).
+Consequently \(s+p-2\le r\), so \(p\le2m-s+2\).
+We claim that
+\begin{equation}\label{eq:fork-budget}
+ s\ge m,\qquad
+ s=m\ \Longrightarrow\
+ n=n_0,\ p=2,\ \{t_1,t_2\}=\{\lfloor m/2\rfloor,\lceil m/2\rceil\}.
+\end{equation}
+Indeed, if \(2\le s\le m\), the function \(p\mapsto C(s,p)\) is convex
+because \(A_s\ge0\). Its maximum on \([2,2m-s+2]\) is attained at an
+endpoint. Both endpoint bounds increase strictly with integral \(s\):
+\[
+ C(s,2)=1+2\left\lfloor\frac{(s+2)^2}{4}\right\rfloor,\qquad
+ C(s,2m-s+2)=
+ \frac{A_s}{2m-s+2}+\frac{2s}{3}+\frac{20m+3}{3}.
+\]
+Here \(A_s\) is nonnegative and nondecreasing for integers \(s\ge2\).
+For \(2<p\le m+2\) we have
+\[
+ C(m,p)-C(m,2)=(p-2)\left(\frac{10}{3}-\frac{A_m}{2p}\right)<0 .
+\]
+The strict inequality follows from
+\((m-2)^2-1>(20/3)(m+2)\) for \(m\ge12\); the difference is positive
+at 12 and increasing thereafter. Thus \(n_0\le n\le C(s,p)\le
+C(m,2)=n_0\), with equality possible only at \(s=m,\ p=2\).
+Equality in the product bound in~\eqref{eq:fork-bound} gives the leaf
+counts in~\eqref{eq:fork-budget}.
+
+\smallskip
+\noindent\emph{An extremal nonsimple end has exactly \(m\) extra vertices.}
+Let its number of vertices outside \(P\) be \(a\), so the other end has
+\(b=r-a\). These numbers are independent of the chosen terminal leaves.
+By~\eqref{eq:fork-budget}, every nonsimple end has at least \(m\) extra
+vertices. Suppose \(a=m+e\) with \(e\ge1\). Then \(b<m\) and the
+opposite end is simple. We bound the attachment index \(i\) on \(P\)
+of each extra vertex in the nonsimple end. In the first selected branch
+all extra vertices attach at \(v_1\), and in the second they all attach
+at \(v_p=x\). The remaining off-path branches at this end have a total of
+\[
+ a-(s+p-2)
+\]
+vertices. Each such branch at \(v_i\) contains a leaf at distance \(i\)
+from \(v_i\) by the peripheral-leaf condition, since \(i\le r<d/2\).
+It requires at least \(i\) of these remaining vertices.
+If \(s\ge m+1\), the displayed total is at most \(e-(p-1)\); in
+particular \(p-1\le e\). If \(s=m\), then \(p=2\) by
+\eqref{eq:fork-budget}, and the remaining total is \(e\). In both cases
+every extra vertex of this end has attachment index \(i\) satisfying
+\(i-1\le e\).
+
+Detach \(v_0\) and reattach it to \(v_{d-1}\). A leaf of the second
+selected branch still has distance \(d\) to \(v_d\). Distances from the
+relocated leaf to all other vertices are at most \(d\), since they equal
+those from \(v_d\) except for its distance two to \(v_d\). Thus the
+new tree is admissible. Its gain in \(W\) from pairs involving the moved
+leaf and old path vertices is \(-(d-2)\). For an off-path vertex at
+index \(i\), the distance changes by \(d-2i\). All \(b\) extra vertices
+of the simple opposite end attach at \(v_{d-1}\). The total gain is
+therefore
+\[
+ (a-b-1)(d-2)-2\sum_{\text{first end, off }P}(i-1)
+ \ \ge\ (2e-1)(d-2)-2ea\ >\ 0 .
+\]
+The first inequality uses \(a-b-1=2a-r-1\ge2e-1\). The last uses
+\(2e-1\ge e\) and \(d-2>2r\ge2a\) from~\eqref{eq:long-at-transition}.
+This contradicts extremality, proving \(a=m\).
+
+\smallskip
+\noindent\emph{The last tie.}
+Such an end must satisfy \(m=a\ge s+p-2\ge m\), so
+\eqref{eq:fork-budget} gives \(n=n_0,\ p=2\) and the balanced pair of
+leaf counts. The two selected branches exhaust all the extra vertices
+on that side. Thus the end is exactly the split end described above.
+If \(n>n_0\), both ends are simple and the balanced double broom uniquely
+maximises \(W\) among double brooms. At \(n=n_0\), if one end is split,
+it uses \(m\) extra vertices and leaves \(r-m\in\{m-1,m\}\) for the
+other; each nonsimple end has the prescribed split shape.
+
+To see that every listed possibility actually maximises \(W\), write
+\(x_1=\lfloor m/2\rfloor,\ x_2=\lceil m/2\rceil\). The unsplit end
+minus the split end contributes
+\[
+ f_n(m+2)-f_n(x_1+1)-f_n(x_2+1)+f_n(1)
+   =n-1-2(x_1+1)(x_2+1)=n-n_0 .
+\]
+The contributions from splitting two disjoint ends add. At \(n_0\) all
+listed trees attain the same value as the balanced double broom;
+the classification of possible maximisers then gives equality with the
+maximum. Distinct numbers of split ends give different leaf counts,
+and splitting either of two identical ends gives isomorphic trees.
+For even \(k\), \(r=2m-1\), so only one end has \(m\) extra vertices.
+For odd \(k\), \(r=2m\), so both have \(m\). This proves the counts at
+\(n_0\) and the claimed least eventual threshold.
+\end{proof}

@@ -1,0 +1,25 @@
+k N* d_range last_failure previous_max previous_count previous_broom boundary_family
+1 4 3..3 none - - - outside-range
+2 5 3..3 none - - - outside-range
+3 8 3..5 4 48 2 48 outside-range
+4 10 3..7 5 98 2 98 exact
+5 12 3..9 6 176 2 176 other(candidate-values=176,174,172)
+6 14 3..11 7 284 3 284 other(candidate-values=284,284)
+7 16 3..13 8 436 1 432 other(candidate-values=432,430,428)
+8 20 3..15 11 912 2 912 exact
+9 20 3..17 10 876 1 860 other(candidate-values=860,860,860)
+10 26 3..19 15 2110 2 2110 exact
+11 26 3..21 14 2022 1 2020 other(candidate-values=2020,2020,2020)
+12 34 3..23 21 5014 2 5014 exact
+13 34 3..25 20 4864 3 4864 exact
+14 42 3..28 27 9800 2 9800 exact
+15 42 3..29 26 9576 3 9576 exact
+16 52 3..36 35 19308 2 19308 exact
+17 52 3..35 34 18980 3 18980 exact
+18 62 3..44 43 33530 2 33530 exact
+19 62 3..43 42 33080 3 33080 exact
+20 74 3..54 53 58394 2 58394 exact
+21 74 3..53 52 57784 3 57784 exact
+22 86 3..64 63 93188 2 93188 exact
+23 86 3..63 62 92396 3 92396 exact
+Verified 574 distinct order/diameter pairs.

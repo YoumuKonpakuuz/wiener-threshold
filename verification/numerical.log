@@ -1,0 +1,8 @@
+CPython 3.12.14 NetworkX 3.6.1
+wiener_extremal.py matches A.log
+wiener_crosscheck.py matches B.log
+independent_dp.py matches dp.log
+verify_thresholds.py matches boundary.log
+119 order/diameter pairs agree; the k=14 boundary and k=1..5 agree.
+The threshold formula agrees through k=35; all three diameter-75 examples agree.
+All 32506 trees of orders 3..16 agree in all 105 diameter cells.

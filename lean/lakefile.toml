@@ -1,0 +1,6 @@
+name = "wiener"
+version = "0.1.0"
+defaultTargets = ["Wiener"]
+
+[[lean_lib]]
+name = "Wiener"
