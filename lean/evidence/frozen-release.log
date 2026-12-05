@@ -1,0 +1,8 @@
+PASS: PDF, TeX, supplement and acceptance contract match the frozen V6.1 SHA-256 manifest.
+PASS: the local PDF and TeX identify the same pinned baseline source, contribution record and baseline verification workflow.
+See python-certificate.log and python-regression.log for the full 17-file package check.
+
+02bc5d3481686f8b95f44b4bfd02e97c9ad5c116fbe6a21d3c3660a6db238f40  manuscript.pdf
+357cf4b1d83ad277e630de4e508112a7d1c87f8bdc0234615c41e92b6e095487  manuscript.tex
+de59af206c80b98f4e2f6c79f019eef000eba20d84e8c4a14ac130533114de82  SUPPLEMENT.md
+3e0788c46d94f937d3efcc26c4e3e1ebc055569c33f59b29493284d7bf4faaf8  FORMALIZATION_ACCEPTANCE.md

@@ -1,0 +1,2 @@
+PASS: 73 archived Lean project files match Git blobs at 64cd2ec04a655cdb59813b5202a4750465ad6566 and the baseline SHA-256 manifest.
+PASS: 10 handoff files match their SHA-256 manifest.

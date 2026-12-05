@@ -1,0 +1,383 @@
+Wiener.Trees.Tree.wienerIndex_eq_edgeCutSum (t : Wiener.Trees.Tree) :
+  t.wienerIndex = Wiener.Trees.Tree.edgeCutSum t.order t
+Wiener.Reroot.every_leaf_is_peripheral (t : Wiener.Trees.Tree) (opt : t.Maximises) (x : t.Vertex)
+  (leaf : Wiener.Reroot.degree t x = 1) : ∃ y, t.dist x y = t.diameter
+Wiener.Centre.central_ends (t : Wiener.Trees.Tree) (i j : Nat) (hij : i ≤ j + 1) (hji : j ≤ i + 1)
+  (hd : t.diameter = ↑i + 1 + ↑j) (hm : t.Maximises) :
+  ∃ e f, Nonempty (t.Iso ((Wiener.Ends.toTree i e).join (Wiener.Ends.toTree j f)))
+Wiener.Trees.Tree.split_data (k j : Nat) (hk : 4 ≤ k) :
+  (Wiener.Trees.Tree.paperBroom k j).order = ↑j + 4 + ↑k ∧
+    (Wiener.Trees.Tree.paperSplit k j).order = ↑j + 4 + ↑k ∧
+      (Wiener.Trees.Tree.paperBroom k j).diameter = ↑j + 4 ∧
+        (Wiener.Trees.Tree.paperSplit k j).diameter = ↑j + 4 ∧
+          (Wiener.Trees.Tree.paperBroom k j).twiceW - (Wiener.Trees.Tree.paperSplit k j).twiceW =
+            2 * (↑j + 4 + ↑k - Wiener.Fork.boundary ↑(k / 2))
+Wiener.CompactV6.local_budget_of_fork {h j u a b : Nat} {e : Wiener.Ends.End h} {f : Wiener.Ends.End j} (hj : h ≤ j + 1)
+  (hh : j ≤ h + 1) (fork : Wiener.Ends.HasFork u a b h e)
+  (hm : ((Wiener.Ends.toTree h e).join (Wiener.Ends.toTree j f)).Maximises) :
+  have n := ((Wiener.Ends.toTree h e).join (Wiener.Ends.toTree j f)).order;
+  have x := ↑a + 1;
+  have y := ↑b + 1;
+  have p := ↑u + 2;
+  have c := x + y + p - 2;
+  3 * p * n ≤ Wiener.CompactV6.budgetNumerator (x + y) p ∧
+    n ≤ Wiener.Fork.boundary c ∧
+      c ≤ ↑(Wiener.Ends.size h e) - (↑h + 1) ∧ (n = Wiener.Fork.boundary c → p = 2 ∧ x ≤ y + 1 ∧ y ≤ x + 1)
+Wiener.CompactV6.remainder_identity (m v p n D eps R : Int) :
+  Wiener.CompactV6.mergedGap m v p n D eps R - Wiener.CompactV6.reducedGap m v p n D eps =
+    6 * R * ((2 * v + R + eps) * D - 2 * (v + R) * (R - 1))
+Wiener.CompactV6.remainder_elimination (m v p n D eps R : Int) (hv : 0 ≤ v) (heps : 0 ≤ eps) (hR : 0 ≤ R)
+  (hD : 2 * (v + R) ≤ D) (zero : v = 0 → 0 ≤ Wiener.CompactV6.reducedGap m v p n D eps)
+  (pos : 1 ≤ v → -12 * D ≤ Wiener.CompactV6.reducedGap m v p n D eps)
+  (gain : Wiener.CompactV6.mergedGap m v p n D eps R ≤ 0) : R = 0
+Wiener.CompactV6.reduced_gap_positive (m v p Q eps : Int) (hm : 6 ≤ m) (hQ : 3 * m - 1 ≤ Q)
+  (hsmall : m ^ 2 - 2 * Q ≤ 2 * m + 3) (he : 0 ≤ eps ∧ eps ≤ 1) (hv : 1 ≤ v ∧ v ≤ m - eps) (hp : 2 ≤ p ∧ p ≤ m + v)
+  (hd : 2 * p ≤ Q + eps + 2) : 0 < Wiener.CompactV6.reducedGap m v p (Q + 2 * m + 3) (Q + eps) eps
+Wiener.CompactV6.table_minima (k : Nat) (p v : Int) (hk : 3 ≤ k ∧ k ≤ 11) (h8 : k ≠ 8) (h10 : k ≠ 10)
+  (hf : Wiener.CompactV6.boundaryFeasible k p v) :
+  ∃ r,
+    r ∈ Wiener.CompactV6.minima ∧
+      r.k = k ∧
+        r.p = p ∧
+          Wiener.CompactV6.boundaryFeasible k p r.v ∧
+            Wiener.CompactV6.uncorrected k p r.v = r.value ∧ r.value ≤ Wiener.CompactV6.uncorrected k p v
+Wiener.CompactV6.small_gap_classification (k : Nat) (p v d : Int) (hk : 3 ≤ k ∧ k ≤ 11)
+  (hf : Wiener.CompactV6.feasible k p v) (hd : Wiener.CompactV6.lastDiameter k ≤ d) (hp : 2 * p ≤ d) :
+  -12 * (d - 2) ≤ Wiener.CompactV6.gapAt k p v d ∧
+    (Wiener.CompactV6.gapAt k p v d ≤ 0 →
+      d = Wiener.CompactV6.lastDiameter k ∧
+        (k, p, v, Wiener.CompactV6.gapAt k p v d) ∈ Wiener.CompactV6.nonpositiveRows)
+Wiener.CompactV6.Levels.level_square_bound (sizes : List Int) (u w : Int) (total : sizes.sum = ↑sizes.length * u + w) :
+  ↑sizes.length * u ^ 2 + w * (2 * u + 1) ≤ Wiener.CompactV6.Levels.squareMass sizes ∧
+    (↑sizes.length * u ^ 2 + w * (2 * u + 1) = Wiener.CompactV6.Levels.squareMass sizes ↔
+      ∀ (x : Int), x ∈ sizes → x = u ∨ x = u + 1)
+Wiener.CompactV6.Levels.square_mass_parity (sizes : List Int) :
+  (Wiener.CompactV6.Levels.squareMass sizes - sizes.sum) % 2 = 0
+Wiener.CompactV6.Levels.mem_partitions (h a lo : Nat) (xs : List Nat) :
+  xs ∈ Wiener.CompactV6.Levels.partitions h a lo ↔ xs.length = h ∧ Wiener.CompactV6.Levels.validParts lo a xs
+Wiener.CompactV6.Levels.profile_table :
+  Wiener.CompactV6.Levels.evenCells.length = 8 ∧
+    Wiener.CompactV6.Levels.oddCells.length = 6 ∧
+      (List.map
+              (fun x =>
+                match x with
+                | (k, d, snd) => (Wiener.CompactV6.Levels.evenProfiles k d).length)
+              Wiener.CompactV6.Levels.evenCells).sum =
+          55 ∧
+        (List.map
+                (fun x =>
+                  match x with
+                  | (k, d, fst, snd) =>
+                    (List.map (fun a => (Wiener.CompactV6.Levels.oddProfiles d a).length) (List.range k)).sum)
+                Wiener.CompactV6.Levels.oddCells).sum =
+            140 ∧
+          (Wiener.CompactV6.Levels.evenCells.all fun x =>
+                match x with
+                | (k, d, expected) =>
+                  Decidable.decide
+                    (List.map (Wiener.CompactV6.Levels.upperBound (k + d)) (Wiener.CompactV6.Levels.evenProfiles k d) =
+                      expected)) =
+              Bool.true ∧
+            (Wiener.CompactV6.Levels.oddCells.all fun x =>
+                match x with
+                | (k, d, sides, pairs) =>
+                  Decidable.decide
+                    (List.map (Wiener.CompactV6.Levels.sideUpper (k + d) d) (List.range k) = sides ∧
+                      List.map (Wiener.CompactV6.Levels.pairedUpper k d) (List.range ((k - 1) / 2 + 1)) = pairs)) =
+              Bool.true
+Wiener.CompactV6.allSplit_order (g k : Nat) (hk : 1 ≤ k) : (Wiener.CompactV6.allSplit g k).order = ↑g + ↑k + 5
+Wiener.CompactV6.allSplit_diameter (g k : Nat) (hk : 16 ≤ k) : (Wiener.CompactV6.allSplit g k).diameter = ↑g + 5
+Wiener.CompactV6.allSplit_gain (g k : Nat) :
+  (Wiener.CompactV6.allSplit g k).twiceW - (Wiener.Ties.form g ((k - 1) / 2) (k / 2) Bool.false Bool.false).twiceW =
+    (if k % 2 = 1 then 4 else 2) *
+      (Wiener.Fork.boundary ↑(k / 2) - (Wiener.Ties.form g ((k - 1) / 2) (k / 2) Bool.false Bool.false).order)
+Wiener.CompactV6.reentryThree_failure : Wiener.Paper.StrictlyBeaten (Wiener.Paper.balancedTree 7 7)
+Wiener.CompactV6.merge_balance_comparison {u a b h : Nat} {old : Wiener.Trees.Tree}
+  (f : Wiener.CompactV6.MergedArm u a b h old) (j l s e : Nat) (used : l + e = u + a + b + 2) (hj : h ≤ j + 2)
+  (hh : j ≤ h) (hOld : old.height = ↑h) :
+  have T := old.join (Wiener.Trees.Tree.stemStar j (s + 1));
+  have U := (f.tree l).join (Wiener.Trees.Tree.stemStar j (s + e + 1));
+  have n := T.order;
+  have p := ↑u + 2;
+  have x := ↑a + 1;
+  have y := ↑b + 1;
+  have D := ↑h + ↑j;
+  U.order = T.order ∧
+    U.diameter = T.diameter ∧
+      3 * (U.twiceW - T.twiceW) =
+        (p - 1) * (3 * p * n - Wiener.CompactV6.budgetNumerator (x + y) p) +
+              3 * (p - 1) * ((x + y) ^ 2 - (x + y) % 2 - 4 * x * y) +
+            6 * ↑e * (↑l + f.residual - ↑s) * D -
+          12 * ↑e * f.moment
+Wiener.CompactV6.excess_merge_bound {u a b h : Nat} {e : Wiener.Ends.End h} (fork : Wiener.Ends.HasFork u a b h e)
+  (j s k : Nat) (hj : h ≤ j + 2) (hh : j ≤ h)
+  (order : ((Wiener.Ends.toTree h e).join (Wiener.Trees.Tree.stemStar j (s + 1))).order = ↑k + ↑h + ↑j + 2)
+  (maximal : ((Wiener.Ends.toTree h e).join (Wiener.Trees.Tree.stemStar j (s + 1))).Maximises)
+  (budget : ↑(k / 2) ≤ ↑u + ↑a + ↑b + 2) (excess : ↑(k / 2) < ↑(Wiener.Ends.size h e) - (↑h + 1)) :
+  have m := ↑(k / 2);
+  have c := ↑u + ↑a + ↑b + 2;
+  have n := ((Wiener.Ends.toTree h e).join (Wiener.Trees.Tree.stemStar j (s + 1))).order;
+  have R := ↑(Wiener.Ends.size h e) - (↑h + 1) - c;
+  0 ≤ R ∧ Wiener.CompactV6.mergedGap m (c - m) (↑u + 2) n (↑h + ↑j) (2 * m + 1 - ↑k) R ≤ 0
+Wiener.CompactV6.interval_iff (k d : Nat) (T : Wiener.Trees.Tree) (hk : 16 ≤ k)
+  (hn : Wiener.Fork.boundary (↑(k / 2) - 1) < ↑k + ↑d ∧ ↑k + ↑d < Wiener.Fork.boundary ↑(k / 2))
+  (order : T.order = ↑k + ↑d) (diameter : T.diameter = ↑d) :
+  T.Maximises ↔ Nonempty (T.Iso (Wiener.CompactV6.allSplit (d - 5) k))
+Wiener.CompactV6.interval_unique (k d : Nat) (hk : 16 ≤ k)
+  (hn : Wiener.Fork.boundary (↑(k / 2) - 1) < ↑k + ↑d ∧ ↑k + ↑d < Wiener.Fork.boundary ↑(k / 2)) :
+  (Wiener.CompactV6.allSplit (d - 5) k).UniquelyMaximises
+Wiener.CompactV6.interval_value (k d : Nat) (hk : 16 ≤ k)
+  (hn : Wiener.Fork.boundary (↑(k / 2) - 1) < ↑k + ↑d ∧ ↑k + ↑d < Wiener.Fork.boundary ↑(k / 2)) :
+  (Wiener.CompactV6.allSplit (d - 5) k).wienerIndex =
+    (Wiener.Paper.balancedTree k d).wienerIndex +
+      (2 - (2 * ↑(k / 2) + 1 - ↑k)) * (Wiener.Fork.boundary ↑(k / 2) - (↑k + ↑d))
+Wiener.CompactV6.threshold_excess_rows (k : Nat) (p v d R : Int) (hk : 3 ≤ k) (hd : Wiener.CompactV6.lastDiameter k ≤ d)
+  (hv : 0 ≤ v) (hR : 0 ≤ R) (he : 1 ≤ v + R ∧ v + R ≤ Wiener.CompactV6.halfDeficit k - Wiener.CompactV6.deficitParity k)
+  (hp : 2 ≤ p ∧ p ≤ Wiener.CompactV6.halfDeficit k + v) (hfit : 2 * p ≤ d)
+  (gain :
+    Wiener.CompactV6.mergedGap (Wiener.CompactV6.halfDeficit k) v p (↑k + d) (d - 2) (Wiener.CompactV6.deficitParity k)
+        R ≤
+      0) :
+  R = 0 ∧
+    k ≤ 11 ∧
+      d = Wiener.CompactV6.lastDiameter k ∧ (k, p, v, Wiener.CompactV6.gapAt k p v d) ∈ Wiener.CompactV6.nonpositiveRows
+Wiener.CompactV6.exact_threshold_analytic (k : Nat) (hk : 1 ≤ k) :
+  Wiener.Paper.LeastThreshold k
+    (if k ≤ 2 then k + 3 else if k ≤ 7 then 2 * k + 2 else Wiener.Trees.Tree.claimedThreshold k)
+Wiener.CompactV6.regular_boundary_complete (k : Nat) (hk : k = 8 ∨ k = 10 ∨ 12 ≤ k) : Wiener.Ties.CompleteBoundary k
+Wiener.CompactV6.all_diameters_analytic (k d : Nat) (hk : 8 ≤ k) (hd : 3 ≤ d) :
+  have b := Wiener.Paper.balancedTree k d;
+  (d = 3 → b.UniquelyMaximises) ∧
+    (4 ≤ d → k + d + 1 < Wiener.Trees.Tree.claimedThreshold k → Wiener.Paper.StrictlyBeaten b) ∧
+      (k + d + 1 = Wiener.Trees.Tree.claimedThreshold k →
+          if k = 9 ∨ k = 11 then Wiener.Paper.StrictlyBeaten b else b.Maximises ∧ ¬b.UniquelyMaximises) ∧
+        (Wiener.Trees.Tree.claimedThreshold k ≤ k + d → b.UniquelyMaximises)
+Wiener.CompactV6.fixed_diameter_reentry_analytic (j : Nat) (hj : 4 ≤ j) :
+  have d := 2 * (j ^ 2 / 4) + 3;
+  have A := Wiener.Paper.balancedTree (2 * j) d;
+  have B := Wiener.Paper.balancedTree (2 * j + 1) d;
+  have C := Wiener.Paper.balancedTree (2 * j + 2) d;
+  A.Maximises ∧
+    (∃ U, U.order = A.order ∧ U.diameter = A.diameter ∧ U.twiceW = A.twiceW ∧ ¬Nonempty (A.Iso U)) ∧
+      B.UniquelyMaximises ∧ Wiener.Paper.StrictlyBeaten C
+Wiener.CompactV6.order99_analytic : ∃ T, T.order = 99 ∧ T.diameter = 75 ∧ T.Maximises ∧ T.wienerIndex = 148888
+Wiener.CompactV6.order100_analytic : ∃ T, T.order = 100 ∧ T.diameter = 75 ∧ T.UniquelyMaximises ∧ T.wienerIndex = 152662
+Wiener.CompactV6.order101_analytic : ∃ T, T.order = 101 ∧ T.diameter = 75 ∧ T.UniquelyMaximises ∧ T.wienerIndex = 156450
+Wiener.CompactV6.Levels.compatibility_23336 (a b c x y : Int) (child_mass : a + b + c = 15) (parent_mass : x + y = 17)
+  (single : x = a + 1 ∨ x = b + 1 ∨ x = c + 1 ∨ y = a + 1 ∨ y = b + 1 ∨ y = c + 1) :
+  2 < a ^ 2 + b ^ 2 + c ^ 2 - 75 + (x ^ 2 + y ^ 2 - 145)
+Wiener.CompactV6.Levels.compatibility_22238 (parent child : Int) (hp : parent = 6 ∨ parent = 7)
+  (hc : child = 3 ∨ child = 4) : parent ≠ child + 1
+Wiener.CompactV6.Levels.compatibility_22337 (parent child : Int) (hp : parent = 7 ∨ parent = 8)
+  (hc : child = 4 ∨ child = 5) : parent ≠ child + 1
+Wiener.CompactV6.Levels.winning_profile_table :
+  (Wiener.CompactV6.Levels.evenWinners.all fun x =>
+        match x with
+        | (k, d, score, Ls) =>
+          ((Wiener.CompactV6.Levels.evenProfiles k d).all fun L =>
+              Decidable.decide (Wiener.CompactV6.Levels.correctedEven k d L ≤ score)) &&
+            Decidable.decide
+              (List.filter (fun L => Wiener.CompactV6.Levels.correctedEven k d L == score)
+                  (Wiener.CompactV6.Levels.evenProfiles k d) =
+                Ls)) =
+      Bool.true ∧
+    (Wiener.CompactV6.Levels.oddWinners.all fun x =>
+        match x with
+        | (k, d, score, ps) =>
+          ((List.range ((k - 1) / 2 + 1)).all fun a =>
+              Decidable.decide (Wiener.CompactV6.Levels.pairedUpper k d a ≤ score)) &&
+            Decidable.decide (Wiener.CompactV6.Levels.winningOddProfiles k d score = ps)) =
+      Bool.true
+Wiener.CompactV6.exceptional_nine_analytic :
+  (Wiener.Paper.ThreeArms 3).order = 19 ∧
+    (Wiener.Paper.ThreeArms 3).diameter = 10 ∧
+      (Wiener.Paper.ThreeArms 3).wienerIndex = 876 ∧ (Wiener.Paper.ThreeArms 3).UniquelyMaximises
+Wiener.CompactV6.exceptional_eleven_analytic :
+  (Wiener.Paper.ThreeArms 5).order = 25 ∧
+    (Wiener.Paper.ThreeArms 5).diameter = 14 ∧
+      (Wiener.Paper.ThreeArms 5).wienerIndex = 2022 ∧ (Wiener.Paper.ThreeArms 5).UniquelyMaximises
+Wiener.CompactV6.small_failure_analytic (k d : Nat) (hk : k = 6 ∨ k = 7 ∨ k = 8) (hd : 3 ≤ d) :
+  (Wiener.Paper.balancedTree k d).UniquelyMaximises ↔ d = 3 ∨ (if k = 6 then 7 else if k = 7 then 8 else 11) < d
+Wiener.CompactV6.broom_polynomial_analytic (k d : Nat) (hk : k = 6 ∨ k = 7 ∨ k = 8) (hd : 3 ≤ d) :
+  have n := ↑k + ↑d;
+  6 * (Wiener.Paper.balancedTree k d).wienerIndex =
+    if k = 6 then n ^ 3 - 55 * n + 222 else if k = 7 then n ^ 3 - 73 * n + 312 else n ^ 3 - 97 * n + 456
+Wiener.CompactV6.fixed_deficit_scalar_cutoff (patterns : List Wiener.CompactV6.AffineGap) (offset : Nat) :
+  Wiener.CompactV6.patternCutoff patterns ≤ offset ↔
+    ∀ (p : Wiener.CompactV6.AffineGap), p ∈ patterns → 0 < p.score offset
+Wiener.CompactV6.finite_patterns_cover (T : Wiener.Trees.Tree) (r g : Nat) (order : T.order = 3 * ↑r + ↑g + 2)
+  (diam : T.diameter = 2 * ↑r + ↑g + 1) (opt : T.Maximises) :
+  ∃ p, p ∈ Wiener.CompactV6.tailPatterns r ∧ Nonempty (T.Iso (Wiener.Ends.doubleEnd r g p.fst p.snd))
+Wiener.Trees.Tree.affine_gap (l r a b : Wiener.Trees.Tree) (g : Nat) (same : l.order + r.order = a.order + b.order) :
+  (l.separated r g).twiceW - (a.separated b g).twiceW =
+    (l.separated r 0).twiceW - (a.separated b 0).twiceW + 2 * ↑g * (l.coefficient r - a.coefficient b)
+Wiener.Ends.maximum_slope (h i j : Nat) (e f : Wiener.Ends.End (h + 1)) (ordered : i ≤ j) (balanced : j ≤ i + 1)
+  (sum :
+    Wiener.Ends.size (h + 1) e + Wiener.Ends.size (h + 1) f =
+      Wiener.Ends.size (h + 1) (Wiener.Ends.arm h i) + Wiener.Ends.size (h + 1) (Wiener.Ends.arm h j)) :
+  have left := Wiener.Ends.toTree (h + 1) (Wiener.Ends.arm h i);
+  have right := Wiener.Ends.toTree (h + 1) (Wiener.Ends.arm h j);
+  have x := Wiener.Ends.toTree (h + 1) e;
+  have y := Wiener.Ends.toTree (h + 1) f;
+  have gap := left.coefficient right - x.coefficient y;
+  0 ≤ gap ∧
+    (gap = 0 → e = Wiener.Ends.arm h i ∧ f = Wiener.Ends.arm h j ∨ e = Wiener.Ends.arm h j ∧ f = Wiener.Ends.arm h i)
+Wiener.CompactV6.Levels.side_layer_upper (n : Int) (h : Nat) (e : Wiener.Ends.End h) :
+  Wiener.Trees.Tree.edgeCutSum n (Wiener.Ends.toTree h e) ≤
+    (List.map (Wiener.CompactV6.Levels.layerLimit n) (Wiener.CompactV6.Levels.sideLayers h e)).sum
+Wiener.CompactV6.Levels.side_profile (h : Nat) (e : Wiener.Ends.End (h + 1)) (b : Nat)
+  (hb : b ≤ (Wiener.CompactV6.Levels.children h e).length) :
+  ∃ inc,
+    inc ∈ Wiener.CompactV6.Levels.partitions (h + 1) (Wiener.Ends.size (h + 1) e - 1 - b * (h + 1)) 0 ∧
+      Wiener.CompactV6.Levels.profile (Wiener.CompactV6.Levels.sideLayers (h + 1) e) = List.map (fun x => b + x) inc
+Wiener.CompactV6.Levels.early_exact_scores (k d w : Nat)
+  (cell : (k, d, w) ∈ Wiener.CompactV6.Levels.rawEvenCells ∨ (k, d, w) ∈ Wiener.CompactV6.Levels.rawOddCells) :
+  have T := Wiener.CompactV6.Levels.earlyWitness k d;
+  T.order = ↑k + ↑d ∧ T.diameter = ↑d ∧ T.wienerIndex = ↑w ∧ T.Maximises
+Wiener.CompactV6.Levels.corrected_layer_bound_810 (layers : List (List Int))
+  (hm : Wiener.CompactV6.Levels.massMatches layers) (fits : Wiener.CompactV6.Levels.consecutiveFits layers)
+  (allowed : Wiener.CompactV6.Levels.profile layers ∈ Wiener.CompactV6.Levels.evenProfiles 8 10) :
+  (List.map (Wiener.CompactV6.Levels.levelScore 18) layers).sum ≤ 759
+Wiener.CompactV6.Levels.early_810_score :
+  have T := Wiener.CompactV6.Levels.chainSupports 5 [1, 2, 2];
+  T.order = 18 ∧ T.diameter = 10 ∧ T.wienerIndex = 759 ∧ T.Maximises
+Wiener.CompactV6.diameter_three_analytic (k : Nat) (hk : 1 ≤ k) : (Wiener.Paper.balancedTree k 3).UniquelyMaximises
+Wiener.Trees.Tree.graph_distance (t : Wiener.Trees.Tree) (x y : t.Vertex) :
+  t.EdgeWalk x y (t.dist x y) ∧ ∀ (n : Int), t.EdgeWalk x y n → t.dist x y ≤ n
+Wiener.Trees.Tree.iso_iff_graph_iso (a b : Wiener.Trees.Tree) : Nonempty (a.Iso b) ↔ Nonempty (a.GraphIso b)
+Wiener.Trees.Tree.maximises_wiener_iff (t : Wiener.Trees.Tree) :
+  t.Maximises ↔ ∀ (u : Wiener.Trees.Tree), u.order = t.order → u.diameter = t.diameter → u.wienerIndex ≤ t.wienerIndex
+Wiener.Finite.realise {n : Nat} (s : Wiener.Finite.Tree n) : Wiener.Finite.Realisation s
+Wiener.Trees.Tree.maximiser_exists (witness : Wiener.Trees.Tree) :
+  ∃ t, t.order = witness.order ∧ t.diameter = witness.diameter ∧ t.Maximises
+Wiener.CompactV6.Levels.corrected_profile_bound_810 (layers : List (List Int))
+  (hm : Wiener.CompactV6.Levels.massMatches layers) (fits : Wiener.CompactV6.Levels.consecutiveFits layers)
+  (allowed : Wiener.CompactV6.Levels.profile layers ∈ Wiener.CompactV6.Levels.evenProfiles 8 10) :
+  (List.map (Wiener.CompactV6.Levels.levelScore 18) layers).sum ≤
+    Wiener.CompactV6.Levels.evenUpperInt 8 10 (Wiener.CompactV6.Levels.profile layers)
+Wiener.CompactV6.Levels.side_eq_chainSupports_aux (h : Nat) (e : Wiener.Ends.End (h + 2)) (q t : Nat) (n : Int)
+  (cs : List Nat)
+  (pr :
+    Wiener.CompactV6.Levels.profile (Wiener.CompactV6.Levels.sideLayers (h + 2) e) = List.replicate (h + 1) q ++ [t])
+  (equal :
+    Wiener.Trees.Tree.edgeCutSum n (Wiener.Ends.toTree (h + 2) e) =
+      Wiener.CompactV6.Levels.profileUpperInt n
+        (Wiener.CompactV6.Levels.profile (Wiener.CompactV6.Levels.sideLayers (h + 2) e)))
+  (shape : Wiener.CompactV6.Levels.SupportCounts q t cs) :
+  Nonempty ((Wiener.Ends.toTree (h + 2) e).RootIso (Wiener.Ends.plant (Wiener.Trees.Tree.stemStar h) cs))
+Wiener.CompactV6.Levels.early_even_necessity {k d w : Nat} {ps : List (List Nat)}
+  (row : (k, d, w, ps) ∈ Wiener.CompactV6.Levels.evenWinners) (T : Wiener.Trees.Tree) (ho : T.order = ↑k + ↑d)
+  (hd : T.diameter = ↑d) (win : T.Maximises) : ∃ s, s ∈ Wiener.Exceptions.winners k d ∧ Nonempty (T.Iso s)
+Wiener.CompactV6.Levels.early_odd_necessity {k d w : Nat} {ps : List (List Nat × List Nat)}
+  (row : (k, d, w, ps) ∈ Wiener.CompactV6.Levels.oddWinners) (T : Wiener.Trees.Tree) (ho : T.order = ↑k + ↑d)
+  (hd : T.diameter = ↑d) (win : T.Maximises) : ∃ s, s ∈ Wiener.Exceptions.winners k d ∧ Nonempty (T.Iso s)
+Wiener.CompactV6.Levels.appendix_distinct {k d : Nat} (cell : (k, d) ∈ Wiener.CompactV6.Levels.appendixCells) :
+  List.Pairwise (fun t u => ¬Nonempty (t.Iso u)) (Wiener.Exceptions.winners k d)
+Wiener.CompactV6.small_boundary_data {k d : Nat} (cell : (k, d) ∈ Wiener.CompactV6.smallBoundaryCells)
+  {s : Wiener.Trees.Tree} (mem : s ∈ Wiener.CompactV6.smallBoundaryTrees k d) :
+  s.order = ↑k + ↑d ∧ s.diameter = ↑d ∧ s.twiceW = 2 * Wiener.CompactV6.smallBoundaryScore k
+Wiener.CompactV6.small_boundary_iff {k d : Nat} (cell : (k, d) ∈ Wiener.CompactV6.smallBoundaryCells)
+  (T : Wiener.Trees.Tree) (order : T.order = ↑k + ↑d) (diam : T.diameter = ↑d) :
+  T.Maximises ↔ ∃ s, s ∈ Wiener.CompactV6.smallBoundaryTrees k d ∧ Nonempty (T.Iso s)
+Wiener.CompactV6.small_boundary_distinct {k d : Nat} (cell : (k, d) ∈ Wiener.CompactV6.smallBoundaryCells) :
+  List.Pairwise (fun t u => ¬Nonempty (t.Iso u)) (Wiener.CompactV6.smallBoundaryTrees k d)
+Wiener.CompactV6.appendix_winners_analytic {k d : Nat} (cell : (k, d) ∈ Wiener.CompactV6.Levels.appendixCells)
+  (T : Wiener.Trees.Tree) (order : T.order = ↑k + ↑d) (diam : T.diameter = ↑d) :
+  T.Maximises ↔ ∃ s, s ∈ Wiener.Exceptions.winners k d ∧ Nonempty (T.Iso s)
+Wiener.CompactV6.appendix_optimum_analytic {k d : Nat} (cell : (k, d) ∈ Wiener.CompactV6.Levels.appendixCells)
+  (T : Wiener.Trees.Tree) (order : T.order = ↑k + ↑d) (diam : T.diameter = ↑d) (opt : T.Maximises) :
+  T.wienerIndex = Wiener.Exceptions.score k d
+Wiener.CompactV6.appendix_representative_count :
+  (List.map
+        (fun x =>
+          match x with
+          | (k, d) => (Wiener.Exceptions.winners k d).length)
+        Wiener.CompactV6.Levels.appendixCells).sum =
+    23
+Wiener.CompactV6.tail_gap (h g : Nat) (p : Wiener.Ends.End (h + 1) × Wiener.Ends.End (h + 1))
+  (good : Wiener.CompactV6.admissiblePattern h p) :
+  (Wiener.CompactV6.tailBroom h g).twiceW - (Wiener.CompactV6.tailCompetitor h g p).twiceW =
+    Wiener.CompactV6.patternInitial h p + ↑g * Wiener.CompactV6.tailSlope h p
+Wiener.CompactV6.tail_slope_zero_iso (h g : Nat) (p : Wiener.Ends.End (h + 1) × Wiener.Ends.End (h + 1))
+  (good : Wiener.CompactV6.admissiblePattern h p) (zero : Wiener.CompactV6.tailSlope h p = 0) :
+  Nonempty ((Wiener.CompactV6.tailCompetitor h g p).Iso (Wiener.CompactV6.tailBroom h g))
+Wiener.CompactV6.tail_iso_slope_zero (h g : Nat) (p : Wiener.Ends.End (h + 1) × Wiener.Ends.End (h + 1))
+  (good : Wiener.CompactV6.admissiblePattern h p)
+  (iso : (Wiener.CompactV6.tailCompetitor h g p).Iso (Wiener.CompactV6.tailBroom h g)) :
+  Wiener.CompactV6.tailSlope h p = 0
+Wiener.CompactV6.tail_cutoff_iff (h g : Nat) :
+  Wiener.CompactV6.tailCutoff h ≤ g ↔ (Wiener.Paper.balancedTree (h + 2) (2 * h + g + 3)).UniquelyMaximises
+Wiener.CompactV6.failure_diameter_iff (k d : Nat) (hk : 1 ≤ k) (hd : 3 ≤ d) :
+  ¬(Wiener.Paper.balancedTree k d).UniquelyMaximises ↔ 3 ≤ k ∧ 4 ≤ d ∧ ↑d ≤ Wiener.CompactV6.lastDiameter k
+Wiener.CompactV6.fixed_deficit_with_correct (h : Nat) (test : Nat → Bool)
+  (valid :
+    ∀ (d : Nat),
+      3 ≤ d → d < 2 * h + 3 → (test d = Bool.true ↔ ¬(Wiener.Paper.balancedTree (h + 2) d).UniquelyMaximises)) :
+  Wiener.Paper.LeastThreshold (h + 2) (Wiener.CompactV6.fixedDeficitWith h test)
+Wiener.CompactV6.fixed_deficit_algorithm_correct (k : Nat) (hk : 1 ≤ k) :
+  Wiener.Paper.LeastThreshold k (Wiener.CompactV6.fixedDeficitThreshold k)
+Wiener.CompactV6.centre_contraction_consequence (k d : Nat) (hk : 1 ≤ k) (hd : 4 ≤ d)
+  (separate : d % 2 = 1 ∨ 2 * (k - 1) < d) (previous : (Wiener.Paper.balancedTree k (d - 1)).Maximises) :
+  (Wiener.Paper.balancedTree k d).UniquelyMaximises
+Wiener.Trees.Tree.balanced_among_brooms (h a b i j : Nat) (hab : a ≤ b) (hij : i ≤ j) (hbal : j ≤ i + 1)
+  (sum : a + b = i + j) :
+  (Wiener.Trees.Tree.doubleBroom h a b).twiceW ≤ (Wiener.Trees.Tree.doubleBroom h i j).twiceW ∧
+    ((Wiener.Trees.Tree.doubleBroom h a b).twiceW = (Wiener.Trees.Tree.doubleBroom h i j).twiceW ↔ a = i ∧ b = j)
+Wiener.Centre.ecc_via_root (t : Wiener.Trees.Tree) (x : t.Vertex) : Wiener.Reroot.ecc t x ≤ t.depth x + t.height
+Wiener.Ties.toggle_left (g l r : Nat) (t : Bool) :
+  (Wiener.Ties.form g l r Bool.false t).twiceW - (Wiener.Ties.form g l r Bool.true t).twiceW =
+    2 * ((Wiener.Ties.form g l r Bool.false t).order - Wiener.Fork.boundary ↑l)
+Wiener.Ties.toggle_right (g l r : Nat) (s : Bool) :
+  (Wiener.Ties.form g l r s Bool.false).twiceW - (Wiener.Ties.form g l r s Bool.true).twiceW =
+    2 * ((Wiener.Ties.form g l r s Bool.false).order - Wiener.Fork.boundary ↑r)
+Wiener.CompactV6.transfer_many {u a b h : Nat} {old : Wiener.Trees.Tree} (f : Wiener.CompactV6.MergedArm u a b h old)
+  (j l s e : Nat) :
+  ((f.tree l).join (Wiener.Trees.Tree.stemStar j (s + e + 1))).twiceW -
+      ((f.tree (l + e)).join (Wiener.Trees.Tree.stemStar j (s + 1))).twiceW =
+    2 * (↑e * (↑l + f.residual - ↑s) * (↑h + ↑j) - 2 * ↑e * f.moment)
+Wiener.CompactV6.high_fork_positive (k : Nat) (p v : Int) (hk : 3 ≤ k ∧ k ≤ 11) (hf : Wiener.CompactV6.feasible k p v)
+  (hd : Wiener.CompactV6.lastDiameter k < 2 * p) : 0 < Wiener.CompactV6.gapAt k p v (2 * p)
+Wiener.CompactV6.threshold_side_cases {h j k d : Nat} (e : Wiener.Ends.End (h + 1)) (f : Wiener.Ends.End (j + 1))
+  (hj : h ≤ j + 1) (hh : j ≤ h + 1) (hk : 3 ≤ k) (hd : Wiener.CompactV6.lastDiameter k ≤ ↑d) (len : d = h + j + 3)
+  (order : ((Wiener.Ends.toTree (h + 1) e).join (Wiener.Ends.toTree (j + 1) f)).order = ↑k + ↑d)
+  (maximal : ((Wiener.Ends.toTree (h + 1) e).join (Wiener.Ends.toTree (j + 1) f)).Maximises) :
+  Wiener.Ends.Classified h (↑k + ↑d) (↑(k / 2)) e ∨ Wiener.CompactV6.ExceptionalSide k d e f
+Wiener.CompactV6.Levels.side_layer_cut_score (n : Int) (h : Nat) (e : Wiener.Ends.End h) :
+  Wiener.Trees.Tree.edgeCutSum n (Wiener.Ends.toTree h e) =
+    (List.map (Wiener.CompactV6.Levels.levelScore n) (Wiener.CompactV6.Levels.sideLayers h e)).sum
+Wiener.CompactV6.Levels.side_layer_scalar_bound (n : Int) (h : Nat) (e : Wiener.Ends.End (h + 1)) :
+  Wiener.Trees.Tree.edgeCutSum n (Wiener.Ends.toTree (h + 1) e) ≤
+    Wiener.CompactV6.Levels.profileUpperInt n
+      (Wiener.CompactV6.Levels.profile (Wiener.CompactV6.Levels.sideLayers (h + 1) e))
+Wiener.CompactV6.reentryThree_data :
+  Wiener.CompactV6.reentryThreeWitness.order = 14 ∧
+    Wiener.CompactV6.reentryThreeWitness.diameter = 7 ∧
+      Wiener.CompactV6.reentryThreeWitness.twiceW = 684 ∧ (Wiener.Paper.balancedTree 7 7).twiceW = 678
+Wiener.CompactV6.regular_boundary_iff (k : Nat) (hk : k = 8 ∨ k = 10 ∨ 12 ≤ k) (T : Wiener.Trees.Tree)
+  (order : T.order = ↑(Wiener.Trees.Tree.claimedThreshold k) - 1) (diam : T.diameter = T.order - ↑k) :
+  T.Maximises ↔ Wiener.Ties.Family (Wiener.Ties.atBoundaryGap k) ((k - 1) / 2) (k / 2) T
+Wiener.CompactV6.affine_failure_iff (p : Wiener.CompactV6.AffineGap) (offset : Nat) :
+  p.score offset ≤ 0 ↔ ↑offset ≤ -p.initial / p.slope
+Wiener.CompactV6.separated_roots_by_eccentricity (L R : Wiener.Trees.Tree) (r g : Nat) (lh : L.height = ↑r)
+  (rh : R.height = ↑r) (x : (L.join (Wiener.Ends.extendStem g R)).Vertex) :
+  Wiener.Reroot.ecc (L.join (Wiener.Ends.extendStem g R)) x = ↑r + ↑g + 1 ↔
+    x = Sum.inl L.root ∨ x = Sum.inr (Wiener.CompactV6.stemCoreVertex g R.root)
+Wiener.Paper.exact_threshold (k : Nat) (positive : 1 ≤ k) :
+  Wiener.Paper.LeastThreshold k (Wiener.Paper.thresholdValue k)
+Wiener.PublishedBoundary.complete_boundary (k : Nat) (hk : k = 8 ∨ k = 10 ∨ 12 ≤ k) : Wiener.Ties.CompleteBoundary k
+Wiener.Paper.fixed_diameter_reentry_v6 (j : Nat) (hj : 4 ≤ j) :
+  have d := Wiener.Paper.reentryDiameter j;
+  have A := Wiener.Paper.balancedTree (2 * j) d;
+  have B := Wiener.Paper.balancedTree (2 * j + 1) d;
+  have C := Wiener.Paper.balancedTree (2 * j + 2) d;
+  A.Maximises ∧
+    (∃ U, U.order = A.order ∧ U.diameter = A.diameter ∧ U.twiceW = A.twiceW ∧ ¬Nonempty (A.Iso U)) ∧
+      B.UniquelyMaximises ∧ ∃ V, V.order = C.order ∧ V.diameter = C.diameter ∧ C.twiceW < V.twiceW
+Wiener.Example75.order101 : Wiener.FiniteDP.IsMaximum 101 75 156450
+Wiener.Exceptions.exceptional_winners {k d : Nat} (c : Wiener.Exceptions.exceptional k d) {t : Wiener.Trees.Tree}
+  (n : t.order = ↑k + ↑d) (D : t.diameter = ↑d) :
+  t.Maximises ↔ ∃ s, s ∈ Wiener.Exceptions.winners k d ∧ Nonempty (t.Iso s)
+Wiener.Exceptions.broom_polynomial (k d : Nat) (hk : k = 6 ∨ k = 7 ∨ k = 8) (hd : 3 ≤ d) :
+  have n := ↑k + ↑d;
+  3 * (Wiener.Paper.balancedTree k d).twiceW =
+    if k = 6 then n ^ 3 - 55 * n + 222 else if k = 7 then n ^ 3 - 73 * n + 312 else n ^ 3 - 97 * n + 456

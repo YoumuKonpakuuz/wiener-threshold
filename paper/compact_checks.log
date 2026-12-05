@@ -1,0 +1,80 @@
+QUADRATIC k= 3 minima=[0]
+QUADRATIC k= 4 minima=[9]
+QUADRATIC k= 5 minima=[9, -6]
+QUADRATIC k= 6 minima=[24, -6]
+QUADRATIC k= 7 minima=[12, 6, -33]
+QUADRATIC k= 9 minima=[9, 0, -12, -96]
+QUADRATIC k=11 minima=[24, 30, 84, 120, 108, -12]
+QUADRATIC TOTAL 19 minima, 12 nonpositive boundary rows; 26 high-fork diagnostic checks, 690 remainder diagnostic checks
+PROFILE k=6 d=4 max=117 count=1 patterns=[((3, 6), None)]
+PROFILE k=6 d=5 max=160 count=2 patterns=[((1, 2), (2, 4)), ((1, 3), (2, 3))]
+PROFILE k=6 d=6 max=220 count=1 patterns=[((3, 3, 5), None)]
+PROFILE k=7 d=4 max=146 count=1 patterns=[((3, 7), None)]
+PROFILE k=7 d=5 max=198 count=1 patterns=[((1, 3), (2, 4))]
+PROFILE k=7 d=6 max=270 count=1 patterns=[((3, 3, 6), None)]
+PROFILE k=7 d=7 max=342 count=1 patterns=[((1, 1, 2), (2, 2, 4))]
+PROFILE k=8 d=4 max=179 count=1 patterns=[((3, 8), None)]
+PROFILE k=8 d=5 max=238 count=3 patterns=[((1, 3), (2, 5)), ((1, 4), (2, 4)), ((2, 3), (2, 4))]
+PROFILE k=8 d=6 max=322 count=1 patterns=[((3, 3, 7), None)]
+PROFILE k=8 d=7 max=406 count=1 patterns=[((1, 1, 3), (2, 2, 4))]
+PROFILE k=8 d=8 max=516 count=1 patterns=[((3, 3, 3, 6), None)]
+PROFILE k=8 d=9 max=624 count=1 patterns=[((1, 1, 1, 2), (2, 2, 2, 4))]
+PROFILE k=8 d=10 max=759 count=1 patterns=[((3, 3, 3, 3, 5), None)]
+PROFILE TOTAL 14 classifications, 195 scalar profiles, zero unrestricted tree-optimisation proof cells
+EVEN k=6 d=4: (2, 7):112; (3, 6):117; (4, 5):114
+ODD k=6 d=5: side maxima by a=[28, 44, 58, 72, 88, 102], paired upper bounds=[154, 160, 160]
+EVEN k=6 d=6: (2, 2, 7):215; (2, 3, 6):218; (2, 4, 5):213; (3, 3, 5):220; (3, 4, 4):215
+EVEN k=7 d=4: (2, 8):140; (3, 7):146; (4, 6):144; (5, 5):140
+ODD k=7 d=5: side maxima by a=[31, 49, 65, 80, 98, 114, 130], paired upper bounds=[188, 195, 198, 196]
+EVEN k=7 d=6: (2, 2, 8):260; (2, 3, 7):264; (2, 4, 6):260; (2, 5, 5):254; (3, 3, 6):270; (3, 4, 5):264; (4, 4, 4):256
+ODD k=7 d=7: side maxima by a=[70, 99, 124, 145, 169, 198, 223], paired upper bounds=[333, 342, 341, 339]
+EVEN k=8 d=4: (2, 9):170; (3, 8):179; (4, 7):178; (5, 6):173
+ODD k=8 d=5: side maxima by a=[34, 54, 72, 88, 108, 126, 144, 162], paired upper bounds=[226, 234, 238, 238]
+EVEN k=8 d=6: (2, 2, 9):307; (2, 3, 8):314; (2, 4, 7):311; (2, 5, 6):304; (3, 3, 7):322; (3, 4, 6):317; (3, 5, 5):310; (4, 4, 5):309
+ODD k=8 d=7: side maxima by a=[76, 108, 136, 160, 184, 216, 244, 272], paired upper bounds=[392, 402, 406, 400]
+EVEN k=8 d=8: (2, 2, 2, 9):500; (2, 2, 3, 8):505; (2, 2, 4, 7):500; (2, 2, 5, 6):491; (2, 3, 3, 7):509; (2, 3, 4, 6):502; (2, 3, 5, 5):493; (2, 4, 4, 5):490; (3, 3, 3, 6):516; (3, 3, 4, 5):507; (3, 4, 4, 4):493
+ODD k=8 d=9: side maxima by a=[140, 186, 226, 260, 290, 326, 372, 412], paired upper bounds=[612, 624, 622, 622]
+EVEN k=8 d=10: (2, 2, 2, 2, 9):757; (2, 2, 2, 3, 8):760; (2, 2, 2, 4, 7):753; (2, 2, 2, 5, 6):742; (2, 2, 3, 3, 7):760; (2, 2, 3, 4, 6):751; (2, 2, 3, 5, 5):740; (2, 2, 4, 4, 5):735; (2, 3, 3, 3, 6):761; (2, 3, 3, 4, 5):750; (2, 3, 4, 4, 4):732; (3, 3, 3, 3, 5):759; (3, 3, 3, 4, 4):748
+ARITHMETIC k= 3 checked=  1 admissible=  1 nonpositive=[(2, 2, 0)]; boundary max=48 count=2 broom=48
+ARITHMETIC k= 4 checked=  3 admissible=  3 nonpositive=[]; boundary max=98 count=2 broom=98
+ARITHMETIC k= 5 checked=  9 admissible=  7 nonpositive=[(3, 3, 0), (4, 3, 0)]; boundary max=176 count=2 broom=176
+ARITHMETIC k= 6 checked= 14 admissible= 12 nonpositive=[(4, 3, 0)]; boundary max=284 count=3 broom=284
+ARITHMETIC k= 7 checked= 28 admissible= 22 nonpositive=[(5, 4, -4), (6, 4, -4)]; boundary max=436 count=1 broom=432
+ARITHMETIC k= 8 checked= 37 admissible= 31 nonpositive=[]; boundary max=912 count=2 broom=912
+ARITHMETIC k= 9 checked= 62 admissible= 54 nonpositive=[(5, 3, 0), (6, 4, -2), (6, 5, -8), (7, 5, -16), (8, 5, -8)]; boundary max=876 count=1 broom=860
+ARITHMETIC k=10 checked= 76 admissible= 52 nonpositive=[]; boundary max=2110 count=2 broom=2110
+ARITHMETIC k=11 checked=115 admissible= 85 nonpositive=[(9, 7, -2)]; boundary max=2022 count=1 broom=2020
+ARITHMETIC TOTAL 345 triples, 267 pass necessary condition, 12 nonpositive rows; no finite graph optimisation used
+CLASSIFICATION CELL k= 6 d= 4 n=10 max=   117 count=1 broom=112
+CLASSIFICATION CELL k= 6 d= 5 n=11 max=   160 count=2 broom=158
+CLASSIFICATION CELL k= 6 d= 6 n=12 max=   220 count=1 broom=215
+CLASSIFICATION CELL k= 7 d= 4 n=11 max=   146 count=1 broom=140
+CLASSIFICATION CELL k= 7 d= 5 n=12 max=   198 count=1 broom=194
+CLASSIFICATION CELL k= 7 d= 6 n=13 max=   270 count=1 broom=260
+CLASSIFICATION CELL k= 7 d= 7 n=14 max=   342 count=1 broom=339
+CLASSIFICATION CELL k= 8 d= 4 n=12 max=   179 count=1 broom=170
+CLASSIFICATION CELL k= 8 d= 5 n=13 max=   238 count=3 broom=232
+CLASSIFICATION CELL k= 8 d= 6 n=14 max=   322 count=1 broom=307
+CLASSIFICATION CELL k= 8 d= 7 n=15 max=   406 count=1 broom=396
+CLASSIFICATION CELL k= 8 d= 8 n=16 max=   516 count=1 broom=500
+CLASSIFICATION CELL k= 8 d= 9 n=17 max=   624 count=1 broom=620
+CLASSIFICATION CELL k= 8 d=10 n=18 max=   759 count=1 broom=757
+INDEPENDENT EARLY DP 14 cells; 17 early exceptional representatives (not proof premises)
+INDEPENDENT DP k= 3 boundary and next order agree
+INDEPENDENT DP k= 4 boundary and next order agree
+INDEPENDENT DP k= 5 boundary and next order agree
+INDEPENDENT DP k= 6 boundary and next order agree
+INDEPENDENT DP k= 7 boundary and next order agree
+INDEPENDENT DP k= 8 boundary and next order agree
+INDEPENDENT DP k= 9 boundary and next order agree
+INDEPENDENT DP k=10 boundary and next order agree
+INDEPENDENT DP k=11 boundary and next order agree
+ILLUSTRATION d=75 n=99 max=148888 count=2 broom=148888
+ILLUSTRATION d=75 n=100 max=152662 count=1 broom=152662
+ILLUSTRATION d=75 n=101 max=156450 count=1 broom=156438
+DIAGNOSTIC 168960 integer endpoint signs, m=6..50 (not proof cells)
+DIAGNOSTIC 324 explicit merge/transfer examples, including forks at even centres
+EXHAUSTIVE CROSS-CHECK 987 unlabelled trees, orders 1..12; 45 cells (d>=3)
+DIAGNOSTIC 141 explicit centre contractions from the same exhaustive set
+DIAGNOSTIC exact three-arm polynomial: 10 odd arm lengths p=3..21
+ALL CHECKS PASSED; elapsed 1.462s

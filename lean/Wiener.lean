@@ -5,3 +5,16 @@ import Wiener.Exceptions
 import Wiener.Example75
 import Wiener.WienerIndex
 import Wiener.Bridge
+import Wiener.CompactV6
+import Wiener.CompactQuadratics
+import Wiener.CompactLevels
+import Wiener.CompactStructure
+import Wiener.CompactReentry
+import Wiener.CompactExceptional
+import Wiener.CompactSmall
+import Wiener.CompactAffine
+import Wiener.CompactLevelTrees
+import Wiener.CompactEarlyScores
+import Wiener.CompactEvenCompatibility
+import Wiener.CompactAlgorithm
+import Wiener.CompactTailRoots

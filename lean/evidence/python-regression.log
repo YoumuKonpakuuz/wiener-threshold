@@ -1,0 +1,5 @@
+INTEGRITY: 17 files match SHA-256
+PASS check_compact.py: archived output matches
+PASS check_interval.py: archived output matches
+PASS check_review.py: archived output matches
+PASS mode=regression; this does not certify the unbounded proof or Lean status.

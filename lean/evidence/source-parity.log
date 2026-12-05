@@ -1,0 +1,3 @@
+PASS: 103 project sources and the type replay script are byte-identical to the independent replay input.
+PASS: all 92 route roots appear in Audit.lean; 108 distinct declarations are audited.
+Changed tracked baseline sources: Audit.lean, README.md, Wiener.lean, Wiener/Affine.lean, Wiener/Initial.lean, Wiener/Reentry.lean, Wiener/Ties.lean

@@ -1,0 +1,127 @@
+--- a/manuscript.tex
++++ b/manuscript.tex
+@@ -1,8 +1,17 @@
+-\documentclass[12pt]{amsart}
+-\usepackage[T1]{fontenc}
+-\usepackage{lmodern,amsmath,amssymb,booktabs}
++\documentclass[12pt,reqno]{amsart}
++\usepackage{amsmath,booktabs}
++\usepackage{fontspec}
++\usepackage{unicode-math}
++\setmainfont[SmallCapsFont=lmromancaps10-regular.otf]{Latin Modern Roman}
++\setmathfont{Latin Modern Math}
++\usepackage{microtype}
++\usepackage{caption}
++\captionsetup{font=small,labelfont=bf,skip=4pt,hypcap=false}
+ \usepackage[margin=1in]{geometry}
+ \usepackage[hidelinks]{hyperref}
++\hypersetup{pdftitle={The sharp Wiener threshold for balanced double brooms},
++  pdfsubject={Extremal trees of prescribed order and diameter},
++  pdfkeywords={Wiener index, prescribed diameter, extremal trees, double broom}}
+ \newtheorem{theorem}{Theorem}
+ \newtheorem{lemma}{Lemma}
+ \newtheorem{corollary}{Corollary}
+@@ -11,17 +20,27 @@
+ \newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+ \newcommand{\ce}[1]{\left\lceil#1\right\rceil}
+ \newcommand{\B}{B_{d,r}}
+-\title[The sharp Wiener threshold for double brooms]{The sharp Wiener threshold for balanced double brooms}
++\renewcommand{\qedsymbol}{\ensuremath{\square}}
++\newcommand{\qedend}{\unskip\nobreak\hfill\qedsymbol}
++\title[The sharp Wiener threshold for balanced double brooms]{The sharp Wiener threshold\\for balanced double brooms}
+ \subjclass[2020]{05C12,05C05}
+ \keywords{Wiener index, prescribed diameter, extremal trees, double broom}
+ \date{}
++% Full-size text, modest display spacing, with the original 1-inch margins.
++\linespread{0.98}
++\AtBeginDocument{%
++  \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}%
++  \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}%
++  \setlength{\abovedisplayshortskip}{3pt plus 2pt minus 1pt}%
++  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
++}
+ \raggedbottom
+ \begin{document}
+ \begin{abstract}
+ For trees of order $n$ and diameter $d=n-k$, the least order from which the balanced double broom always uniquely maximises the Wiener index is $2+2\fl{(\fl{k/2}+2)^2/4}$ for $k\ge8$. At the preceding order the maximisers are obtained by optionally splitting eligible ends, except at $k=9,11$. The same comparison determines the unique maximiser throughout the preceding interval $H(m-1)<n<H(m)$ for $m=\fl{k/2}\ge8$, where $H(m)=N_*(k)-1$. A local budget, a quadratic comparison and a levelwise square-sum bound replace finite tree optimisation in all these results.
+ \end{abstract}
+ \maketitle
+-
++\vspace{-8pt}
+ \section{The threshold}
+ For a finite tree $T$, let $W(T)=\sum_{\{x,y\}\subset V(T)}d_T(x,y)$, counting each unordered pair once. Plesn\'ik's problem concerns all connected graphs of fixed order and diameter \cite{plesnik,survey}; here we restrict to trees. Sun et al.\ \cite{sun} proved eventual uniqueness of the balanced double broom for fixed $k=n-d$, even among connected graphs. Borovi\'canin et al.\ \cite[preprint, Theorem 2.13 and Proposition 2.15]{boro} located the transition: the broom is uniquely best if $n\ge1636$ and $k\le4\fl{\sqrt{(d-1)/2}}-2$, and for $d\ge4$ a triple broom beats it if $k\ge4\fl{\sqrt{(d-1)/2}}+4$. The earlier version \cite{v1} states the exact threshold and boundary classification; we give a shorter proof without finite tree optimisation.
+ 
+@@ -70,10 +89,10 @@
+ \end{lemma}
+ \begin{proof}
+ The deepest fork has only single-support child branches. Merge the second into the first (cf.\ the relocation in \cite{boro}), turning its $p-1+t_2$ vertices into leaves at the first support. This preserves order and diameter. With $u=p-1$, its gain is, by edge cuts,
+-\[
+- uf(1)+\sum_{j=1}^u\{f(s+u+j)-f(t_1+j)-f(t_2+j)\}
+- =\frac u6\{3n(u+1)-5-12t_1t_2-12su-10u^2-3u\}\le0.
+-\]
++\begin{align*}
++ &uf(1)+\sum_{j=1}^u\{f(s+u+j)-f(t_1+j)-f(t_2+j)\}\\
++ &\qquad=\frac u6\{3n(u+1)-5-12t_1t_2-12su-10u^2-3u\}\le0.
++\end{align*}
+ Using $4t_1t_2\le s^2-(s\bmod2)$ gives the first inequality. Since $s=c-p+2$, the right side is at most
+ \[
+  g_c(p)=c^2/p+2c+p/3+7/3,\qquad 2\le p\le c.
+@@ -153,8 +172,12 @@
+  \beta&=6\varepsilon D-6(p-1)(m+p),\\
+  \gamma&=(p-1)\{3p(n_k-2m)-p(p+7)-3m^2\}.
+ \end{align*}
+-On $\max(1,p-m)\le v\le m-\varepsilon$ the integer minimum is at the integer nearest $-\beta/(2\alpha)$, clipped to the interval. Monotonicity away from this minimum identifies all $P(v)\le0$. The table gives the nineteen minima in increasing order of $p$, and the resulting nonpositive $(p,v,F)$ after the parity term is restored.
+-\begin{center}
++On $\max(1,p-m)\le v\le m-\varepsilon$ the integer minimum is at the integer nearest $-\beta/(2\alpha)$, clipped to the interval. Monotonicity away from this minimum identifies all $P(v)\le0$. Table~\ref{tab:minima} gives the nineteen minima in increasing order of $p$, and the resulting nonpositive $(p,v,F)$ after the parity term is restored.
++% A nonfloating table: never separate Lemma 3 from its conclusion.
++\par\medskip\noindent
++\begin{minipage}{\linewidth}
++\centering
++\captionof{table}{Minima of $P$ and nonpositive triples $(p,v,F)$ at $d=d_k$ for $3\le k\le11$ ($k\ne8,10$).}\label{tab:minima}
+ \small
+ \begin{tabular}{c l l}
+ \toprule
+@@ -170,13 +193,14 @@
+ 11 & $24,30,84,120,108,-12$ & $(7,4,-2)$\\
+ \bottomrule
+ \end{tabular}
+-\end{center}
++\end{minipage}
++\par\medskip
+ For $k=8,10$, comparison with $k+1$ at the same $n_k$ adds $v(d_{k+1}-2+v+1)$ to $F$. This is positive and outweighs every negative row (which has $v\ge2$ and $F\ge-2(d_{k+1}-2)$). The permissible $p$ range is the same. Hence there are no additional rows. The twelve displayed rows all have $F\ge-2D$ and $F+A+v(v+\varepsilon)>0$, directly from their entries. This proves the bound used in \eqref{eq:remainder}, and strict positivity for every $d>d_k$. The surviving rows occur at $R=0$, $a=m+v$, $n=n_k$.
+ 
+-\paragraph{Completion.}
++\paragraph{Completion of the proof of Theorem~\ref{thm:main}.}
+ If $n>n_k$, any nonsimple side requires $c>m$, hence $a>m$, excluded by the preceding bounds. At $n=n_k$, a nonsimple side with $a\le m$ forces $a=c=m$, $p=2$, $n_k=H(m)$ and balanced leaf counts. Its branches exhaust that side's extras, giving exactly a split. All eligible splits tie by \eqref{eq:split}; different numbers of splits give different leaf counts, and simple ends must balance. At even $d=2\ell\ge6$, a side with multiple central branches cannot have $a=c=m$ and $p=2$: a fork at the centre has $p=\ell\ge3$; otherwise an unused central branch contributes to $R>0$. Thus multiple central branches are possible only in the exceptional rows below (including $d=4$).
+ 
+-For $a>m$, the table leaves only $R=0$ shapes with three arms of lengths $p,p,d-p$ to the leaves and leaf counts $t_1,t_2,b+1$. By \eqref{eq:exactgap}, the balanced partition of $s=t_1+t_2$ uniquely maximises each row up to exchange. These constructions are admissible since $2p\le d$. The additional shapes tie the broom for $k=3,5,6$ and beat it by four for $k=7$ (the repeated rows for $k=5,7$ permute the arms). For $k=9,11$ the unique minimum gaps are $-16,-2$, attained at $(a,p)=(7,5),(9,7)$. Both have three equal arms, each with two terminal leaves; broom values $860,2020$ give the asserted maxima. All $n_k$ therefore give a tie or loss, proving minimality. For $k=1,2$ use the path and peripheral-leaf condition; $d=3$ consists only of double brooms. Equation~\eqref{eq:split} settles all earlier losses for $k\ge8$, $d\ge4$.
++For $a>m$, Table~\ref{tab:minima} leaves only $R=0$ shapes with three arms of lengths $p,p,d-p$ to the leaves and leaf counts $t_1,t_2,b+1$. By \eqref{eq:exactgap}, the balanced partition of $s=t_1+t_2$ uniquely maximises each row up to exchange. These constructions are admissible since $2p\le d$. The additional shapes tie the broom for $k=3,5,6$ and beat it by four for $k=7$ (the repeated rows for $k=5,7$ permute the arms). For $k=9,11$ the unique minimum gaps are $-16,-2$, attained at $(a,p)=(7,5),(9,7)$. Both have three equal arms, each with two terminal leaves; broom values $860,2020$ give the asserted maxima. All $n_k$ therefore give a tie or loss, proving minimality. For $k=1,2$ use the path and peripheral-leaf condition; $d=3$ consists only of double brooms. Equation~\eqref{eq:split} settles all earlier losses for $k\ge8$, $d\ge4$.\qedend
+ 
+ \begin{corollary}\label{cor:presplit}
+ For $m\ge8$ and $H(m-1)<n<H(m)$, the unique maximiser is the balanced broom with every eligible end split. In particular, writing $M_k(n)$ for the maximum,
+@@ -189,6 +213,7 @@
+ If $a>m$ and $v\ge1$, Lemma~\ref{lem:balance} and \eqref{eq:remainder} give $G>0$. If $v=0$, then $R=e\ge1$ and $F=n-H(m)\ge-m-1$, so the remainder penalty again gives $G>0$. Thus every nonsimple side has $a=c=m$, $p=2$; as above, no side can contain multiple central branches. Balancing its two leaf counts maximises its cut contribution, strictly unless already balanced. Every maximiser is therefore obtained by keeping or splitting eligible ends. Equation~\eqref{eq:split} makes each split strictly profitable; the affected cuts are disjoint. Splitting all eligible ends is unique up to isomorphism.
+ \end{proof}
+ 
++\newpage
+ \section{Further conclusions and verification}
+ The supplement proves the affine-gap lemma for $d\ge2r+1$ and the fixed-deficit algorithm. Its fourteen earlier classifications use the levelwise bound $nt-qu^2-w(2u+1)$ for $q$ vertices with total descendant mass $t=qu+w$, $0\le w<q$, together with adjacent-level compatibility. No tree optimisation is required.
+ 
+@@ -202,13 +227,15 @@
+ Theorem~\ref{thm:main} and \eqref{eq:split} settle the claimed failure sets except $(k,d)=(7,7)$. There, take three paths of lengths $2,2,3$ from a common fork to supports carrying two leaves each. The tree has order $14$, diameter $7$ and $W=6f(1)+3f(3)+3f(4)+f(5)=342>339=W(B_{7,6})$. The polynomials follow from $(r+2)(n-1)+\sum_{j=1}^{d-2}f(j+1+\fl{r/2})$. The full classifications follow from the supplement and threshold proof.
+ \end{proof}
+ 
+-\begin{corollary}
++\begin{corollary}\label{cor:reentry}
+ For $j\ge4$, fix $d=2\fl{j^2/4}+3$. At orders $d+2j,d+2j+1,d+2j+2$ the broom is respectively tied, uniquely best, and strictly beaten.
+ \end{corollary}
++\begin{proof}
+ Theorem~\ref{thm:main} gives a tie at $k=2j$ and a unique win at $k=2j+1$ by the common threshold $H(j)+1=d+2j+1$. Since $H(j+1)>d+2j+2$, \eqref{eq:split} gives the loss at $k=2j+2$. The bound $j\ge4$ is sharp: the middle order for $j=3$ is $(k,d)=(7,7)$. At $d=75$, the cut sums give maxima $148888,152662,156450$ for $n=99,100,101$; the last uses Corollary~\ref{cor:presplit} ($m=13$, $H(13)=113$).
++\end{proof}
+ 
+ \paragraph{Reproducibility and contributions.}
+-The supplement includes arithmetic and independent Python checks. Lean 4.28.0 \cite{v1} verifies the original results, not this derivation or the strengthened corollaries. A human coordinated; ChatGPT selected the problem, obtained initial results and revised the proofs; Gemini reviewed; Codex derived the original uniform theorem, extended checks and formalised it. Full provenance: \cite{v1}.
++The supplement separates finite arithmetic certificates from independent Python regression checks. Lean 4.28.0 \cite{v1} verifies the original results; the present derivation and the strengthened corollaries still await formal verification. A human coordinated; ChatGPT selected the problem, obtained initial results and revised the proofs; Gemini reviewed; Codex derived the original uniform theorem, extended checks and formalised it. ChatGPT developed the compact proof and interval extension; Gemini reviewed and polished the revision. Original provenance: \cite{v1}.
+ 
+ \begin{thebibliography}{8}
+ \bibitem{plesnik} J. Plesn\'ik, On the sum of all distances in a graph or digraph, \emph{J. Graph Theory} 8 (1984), 1--21.

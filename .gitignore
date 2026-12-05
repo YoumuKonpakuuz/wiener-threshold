@@ -4,5 +4,7 @@ __pycache__/
 .venv/
 /paper/*.aux
 /paper/*.log
+!/paper/*_checks.log
+/paper/build/
 /paper/*.out
 /paper/*.synctex.gz

@@ -1,6 +1,6 @@
 # The sharp Wiener threshold for balanced double brooms
 
-[中文说明](README.zh-CN.md) · [alphaXiv preprint (AI Track)](https://www.alphaxiv.org/abs/2611.balanced-double-brooms-wiener-index) · [Paper (PDF)](paper/manuscript.pdf) · [Experiment record](EXPERIMENT.md)
+[中文说明](README.zh-CN.md) · [alphaXiv preprint (AI Track)](https://www.alphaxiv.org/abs/2611.balanced-double-brooms-wiener-index) · [V6.1 paper (PDF)](paper/manuscript.pdf) · [Supplement](paper/SUPPLEMENT.md) · [Experiment record](EXPERIMENT.md)
 
 Among all trees with a given number of vertices and a given diameter, which tree has the largest sum of distances between pairs of vertices? This repository gives an exact threshold for the balanced double broom, together with a paper, a Lean proof and two ways to check the results locally.
 
@@ -20,31 +20,37 @@ $$
 
 For $k=1,\ldots,7$ the thresholds are $4,5,8,10,12,14,16$, respectively. At the preceding order $N_*(k)-1$ for $k\ge12$, exactly two isomorphism classes maximise the index when $k$ is even and three when $k$ is odd. For example, when $k=14$ the threshold is 42. There are two maximisers on 41 vertices and a unique maximiser on 42.
 
+## Formal verification in V6.1
+
+Lean 4.28.0 verifies the revised threshold proof, the critical and pre-transition classifications, the full set of 17 exceptional cells, and both corollaries. The fixed-diameter re-entry result holds for `j >= 4`, with an explicit counterexample at `j = 3`. The fixed-deficit algorithm is proved to return the least threshold. The clean replay passed the build, axiom audit, kernel replay and transitive dependency audit. [Theorem map](lean/evidence/THEOREM_MAP.zh-CN.md) · [Audit results](lean/evidence/exit-codes.txt)
+
 ## Read and reproduce
 
 | To inspect | Start here |
 | --- | --- |
-| Definitions, proof and related work | [English paper](paper/manuscript.pdf) · [LaTeX source](paper/manuscript.tex) · [Chinese manuscript](paper/manuscript.zh-CN.md) |
-| The Lean statements and their hypotheses | [Threshold for all positive deficits](lean/Wiener/AllThresholds.lean) · [Boundary classification](lean/Wiener/PublishedBoundary.lean) |
-| Proof checks | [Lean instructions](lean/README.md) · [Recorded local run](verification/lean.log) |
-| Enumeration and numerical checks | [Programs and reproduction guide](supplement/README.md) · [Recorded local run](verification/numerical.log) |
+| V6.1 paper and mathematical supplement | [PDF](paper/manuscript.pdf) · [LaTeX](paper/manuscript.tex) · [Supplement](paper/SUPPLEMENT.md) |
+| Revised proof entry points | [Exact threshold](lean/Wiener/CompactThreshold.lean) · [Interval classification](lean/Wiener/CompactInterval.lean) · [Re-entry](lean/Wiener/CompactReentry.lean) |
+| Build, axiom, kernel and dependency checks | [Lean instructions](lean/README.md) · [Axiom audit](lean/evidence/Audit.log) · [Kernel replay](lean/evidence/leanchecker.log) · [Dependency audit](lean/evidence/dependency-report.json) |
+| Numerical reproduction | [V6.1 verification package](paper/README.md) · [Original regression tools](supplement/README.md) |
+| Earlier paper | [Original Chinese manuscript](paper/manuscript.zh-CN.md) · [Original Lean proof snapshot](https://github.com/YoumuKonpakuuz/wiener-threshold/tree/64cd2ec04a655cdb59813b5202a4750465ad6566) |
 
-Install Lean and make Lake available on your path. The project pins Lean 4.28.0. With Python 3.12 or 3.13, run the proof check from the repository root. [Lean installation guide](https://lean-lang.org/install/)
+With Lean 4.28.0, Lake and Python 3 on your path, run the following from the repository root. [Lean installation](https://lean-lang.org/install/)
 
 ~~~sh
 cd lean
 python verify.py
+lake env lean RouteAudit.lean
+python tools/audit_routes.py
 ~~~
 
-The script builds the sources, audits the axioms of the named declarations and replays the project modules with Lean's kernel checker. The main theorem is `Wiener.Paper.exact_threshold`. For the separate numerical check, start in the repository root in a Python environment of your choice.
+The main threshold declaration is `Wiener.CompactV6.exact_threshold_analytic`. From the repository root, run the two V6.1 numerical tracks independently.
 
 ~~~sh
-cd supplement
-python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
-python verify.py
+python paper/verify.py --mode certificate
+python paper/verify.py --mode regression
 ~~~
 
-The two checks also have a [GitHub Actions workflow](.github/workflows/verify.yml). To rebuild the English PDF, run `tectonic manuscript.tex` from `paper/`.
+See the [GitHub Actions workflow](.github/workflows/verify.yml) for the automated checks. With LuaLaTeX and the packages named in the supplement installed, run `python paper/build_paper.py` from the repository root to build the PDF in a separate directory.
 
 ## Reuse
 

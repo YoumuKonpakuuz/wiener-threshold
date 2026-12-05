@@ -62,7 +62,7 @@ def initialWitness : Nat → Tree
       ((point.join (point.join (point.join (star 2)))).join (point.join (point.join (star 2))))
   | _ => point
 
-private theorem initial_data (k : Nat) (hk : 3≤k ∧ k≤7) :
+theorem initial_data (k : Nat) (hk : 3≤k ∧ k≤7) :
     let b := balancedTree k (k+1)
     let c := initialWitness k
     c.order=b.order ∧ c.diameter=b.diameter ∧ b.twiceW≤c.twiceW ∧

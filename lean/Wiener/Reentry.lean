@@ -6,7 +6,7 @@ open Wiener.Trees Wiener.Trees.Tree Wiener.Ties
 
 def reentryDiameter (j : Nat) := 2*(j^2/4)+3
 
-private theorem threshold_steps (j : Nat) (hj : 6≤j) :
+private theorem threshold_steps (j : Nat) (hj : 4≤j) :
     claimedThreshold (2*j)=reentryDiameter j+2*j+1 ∧
     claimedThreshold (2*j+1)=claimedThreshold (2*j) ∧
     reentryDiameter j+2*j+3<claimedThreshold (2*j+2) := by
@@ -24,9 +24,9 @@ private noncomputable def paperVsBalanced (k d : Nat) (hd : 4≤d) :
   have eq : d-4+1=d-3 := by omega
   simpa only [eq,balancedTree] using toPaperBroom k (d-4)
 
-private theorem balanced_at_boundary (k d : Nat) (hk : 12≤k) (hd : 5≤d)
+private theorem balanced_at_boundary (k d : Nat) (hk : k=8 ∨ k=10 ∨ 12≤k) (hd : 5≤d)
     (ho : d+k+1=claimedThreshold k) : (balancedTree k d).Maximises := by
-  have info := PublishedBoundary.complete_boundary k (Or.inr (Or.inr hk))
+  have info := PublishedBoundary.complete_boundary k hk
   let G := atBoundaryGap k
   let b := form G ((k-1)/2) (k/2) false false
   have mem : b∈representatives k := by
@@ -42,7 +42,7 @@ private theorem balanced_at_boundary (k d : Nat) (hk : 12≤k) (hd : 5≤d)
 /-- Equality in the first cell includes an explicitly nonisomorphic
 co-winner; in the third cell the split tree strictly increases the sum
 of distances at the same order and diameter. -/
-theorem fixed_diameter_reentry (j : Nat) (hj : 6≤j) :
+theorem fixed_diameter_reentry_v6 (j : Nat) (hj : 4≤j) :
     let d := reentryDiameter j
     let A := balancedTree (2*j) d
     let B := balancedTree (2*j+1) d
@@ -82,5 +82,18 @@ theorem fixed_diameter_reentry (j : Nat) (hj : 6≤j) :
       (ds.trans db.symm).trans eq.diameter_eq,?_⟩
     rw [←eq.twiceW_eq]
     omega
+
+/-- Compatibility with the original audited declaration. -/
+theorem fixed_diameter_reentry (j : Nat) (hj : 6≤j) :
+    let d := reentryDiameter j
+    let A := balancedTree (2*j) d
+    let B := balancedTree (2*j+1) d
+    let C := balancedTree (2*j+2) d
+    A.Maximises ∧
+    (∃ U : Tree, U.order=A.order ∧ U.diameter=A.diameter ∧ U.twiceW=A.twiceW ∧
+      ¬Nonempty (Iso A U)) ∧
+    B.UniquelyMaximises ∧
+      ∃ V : Tree, V.order=C.order ∧ V.diameter=C.diameter ∧ C.twiceW<V.twiceW :=
+  fixed_diameter_reentry_v6 j (by omega)
 
 end Wiener.Paper

@@ -1,3 +1,14 @@
+# Wiener 阈值 V6.1 的 Lean 4.28.0 形式化
+
+本地工程固定在 Lean 4.28.0，包含 V6.1 解析证明和原有形式化的回归目标。
+
+- [验收报告](evidence/ACCEPTANCE.zh-CN.md)列出实际重放结果和证明路线。
+- [定理对应表](evidence/THEOREM_MAP.zh-CN.md)链接原稿结论、Lean 声明和实际 elaborated 类型。
+- `Wiener.lean` 导入完整库，`Audit.lean` 检查传递公理，`RouteRoots.txt` 列出解析和回归入口，`RouteAllowlist.txt` 列出审核过的基础依赖。
+- 在已安装 Lean 4.28.0 和 Python 3 的 Windows 环境中，可运行 `pwsh -File tools/verify_compact.ps1` 重新执行全部 Lean 检查。指定工具链时传入 `-LeanBin`，指定 Python 时传入 `-PythonExe`。
+
+下文记录最初的工程和它的回归声明。
+
 # Lean supplement for the sharp Wiener threshold
 
 This project uses Lean 4.28.0 and its standard libraries. Distances count edges. The optimisation domain consists of finite trees of order $n$ and diameter $d=n-k$, with $k\ge1$ and $d\ge3$. The order threshold is the least integer $N\ge k+3$ such that the balanced double broom uniquely maximises the Wiener index at every order $n\ge N$. Uniqueness is up to unrooted graph isomorphism.

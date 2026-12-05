@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   lean:
-    name: Lean build, axiom audit and kernel replay
+    name: Lean build, axiom audit, kernel replay and proof routes
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -25,6 +25,11 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.28.0-linux/bin" >> "$GITHUB_PATH"
       - name: Check all formal declarations
         run: python3 lean/verify.py
+      - name: Audit V6.1 proof routes
+        working-directory: lean
+        run: |
+          lake env lean RouteAudit.lean
+          python3 tools/audit_routes.py
 
   numerical:
     name: Numerical replay and independent cross-checks
@@ -40,3 +45,7 @@ jobs:
           "$RUNNER_TEMP/numerics/bin/python" -m pip install --only-binary=:all: --require-hashes -r supplement/requirements.txt
       - name: Verify the numerical evidence
         run: '"$RUNNER_TEMP/numerics/bin/python" supplement/verify.py'
+      - name: Replay the V6.1 certificate and regression tracks
+        run: |
+          python3 paper/verify.py --mode certificate
+          python3 paper/verify.py --mode regression

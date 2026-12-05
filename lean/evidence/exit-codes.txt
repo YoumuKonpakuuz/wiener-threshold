@@ -1,0 +1,5 @@
+lake build | 0
+lake env lean Audit.lean | 0
+lake env leanchecker -v Wiener | 0
+lake env lean RouteAudit.lean | 0
+python -B tools/audit_routes.py | 0

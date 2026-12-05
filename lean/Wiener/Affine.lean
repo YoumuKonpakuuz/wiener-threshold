@@ -130,7 +130,7 @@ theorem loss_zero_iff (h : Nat) (e : End (h+1)) :
   · rintro ⟨a,rfl⟩; apply simple_loss
 
 /-- Equality in the balanced-product bound includes swapping the ends. -/
-private theorem balance_product (a b x y : Int)
+theorem balance_product (a b x y : Int)
     (sum : a+b=x+y) (sorted : a≤b) (bal : b≤a+1) :
     0 ≤ a*b-x*y ∧ (a*b=x*y → (x=a ∧ y=b) ∨ (x=b ∧ y=a)) := by
   have step (i j : Int) (hij : i≤j) (hs : i+j=a+b) :

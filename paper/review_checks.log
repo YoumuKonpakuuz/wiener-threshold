@@ -1,0 +1,6 @@
+EARLY WITNESS: k=7,d=7,n=14; cut multiplicities 1:6,3:3,4:3,5:1; W=342>339; BFS and cuts agree
+RE-ENTRY j=3,d=7: (n,broom,max,count) [(13, 284, 284, 3), (14, 339, 342, 1), (15, 396, 406, 1)]; ['tie', 'loss', 'loss']
+RE-ENTRY j=4,d=11: (n,broom,max,count) [(19, 912, 912, 2), (20, 1030, 1030, 1), (21, 1150, 1164, 1)]; ['tie', 'unique', 'loss']
+RE-ENTRY j=5,d=15: (n,broom,max,count) [(25, 2110, 2110, 2), (26, 2315, 2315, 1), (27, 2522, 2528, 1)]; ['tie', 'unique', 'loss']
+THRESHOLD IDENTITIES: 9997 integer diagnostic samples, j=4..10000
+ALL V6 REVIEW DIAGNOSTICS PASSED

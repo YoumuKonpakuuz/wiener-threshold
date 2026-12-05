@@ -143,7 +143,7 @@ noncomputable def identifiedPair (h g l r : Nat) (s t : Bool) (e f : End (h+2))
   let y := collect_stems (tip l s) (tip r t) h (g+h)
   exact (Nat.add_assoc h g h).symm ▸ x.trans y
 
-private noncomputable def unflaggedIso (g l r : Nat) :
+noncomputable def unflaggedIso (g l r : Nat) :
     Iso (form g l r false false) (doubleBroom (g+2) (l+1) (r+1)) := by
   have h := collect_stems (star (l+1)) (star (r+1)) 1 (g+1)
   have eq : 1+(g+1)=g+2 := by omega
@@ -317,13 +317,13 @@ theorem boundary_classes (k G : Nat) (T : Tree) (hk : 24≤k)
   iff_of_boundary_necessity k G T (by omega) (fun U=>boundary_classes_necessary k G U hk n)
     n order diam
 
-private theorem atDepth_join (a b : Tree) (j : Int) :
+theorem atDepth_join (a b : Tree) (j : Int) :
     (a.join b).atDepth j = a.atDepth j+b.atDepth (j-1) := by
   change a.atDepth j+b.total (fun x => if 1+b.depth x=j then 1 else 0)=_
   have eq (x : b.Vertex) : 1+b.depth x=j ↔ b.depth x=j-1 := by omega
   simp only [eq,atDepth]
 
-private theorem stem_top (g : Nat) (t : Tree) :
+theorem stem_top (g : Nat) (t : Tree) :
     (extendStem g t).atDepth ((g:Int)+t.height)=t.atDepth t.height := by
   have non := height_nonneg t
   induction g with

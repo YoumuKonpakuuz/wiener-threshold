@@ -1,6 +1,6 @@
 # 平衡双扫帚树的 Wiener 指数精确阈值
 
-[English](README.md) · [alphaXiv 预印本（AI Track）](https://www.alphaxiv.org/abs/2611.balanced-double-brooms-wiener-index) · [中文论文](paper/manuscript.zh-CN.md) · [英文 PDF](paper/manuscript.pdf)
+[English](README.md) · [alphaXiv 预印本（AI Track）](https://www.alphaxiv.org/abs/2611.balanced-double-brooms-wiener-index) · [V6.1 英文 PDF](paper/manuscript.pdf) · [补充材料](paper/SUPPLEMENT.md) · [初版中文论文](paper/manuscript.zh-CN.md)
 
 固定一棵树的顶点数和直径，怎样让所有顶点对之间的距离之和最大？本项目给出了平衡双扫帚从哪一阶开始持续成为唯一最优解的精确答案，也公开了论文、Lean 证明和可复算的枚举程序。
 
@@ -20,31 +20,37 @@ $$
 
 $k=1,\ldots,7$ 对应的阈值依次是 $4,5,8,10,12,14,16$。对 $k\ge12$，在阈值前一阶 $N_*(k)-1$，偶数 $k$ 恰有两种极值树，奇数 $k$ 恰有三种。例如 $k=14$ 时阈值为 42。41 个顶点时有两种树并列第一，42 个顶点起每一阶都只有一种。
 
+## V6.1 形式化验证
+
+Lean 4.28.0 已验证新版阈值证明、临界阶与阈值前区间分类、附录 17 个单元的完整分类，以及两条推论。固定直径的重入结论覆盖 `j >= 4`，`j = 3` 有显式反例。固定亏量算法已证明会返回最小阈值。干净副本通过完整构建、公理审计、内核重放和传递依赖审计。 [论文与 Lean 声明对应表](lean/evidence/THEOREM_MAP.zh-CN.md) · [验收结果](lean/evidence/ACCEPTANCE.zh-CN.md)
+
 ## 阅读和复现
 
 | 想核对什么 | 从哪里开始 |
 | --- | --- |
-| 定义、纸面证明、与已有文献的关系 | [中文论文](paper/manuscript.zh-CN.md) · [英文 PDF](paper/manuscript.pdf) · [LaTeX 源码](paper/manuscript.tex) |
-| 主定理在 Lean 中究竟怎样表述 | [全部正整数参数的阈值定理](lean/Wiener/AllThresholds.lean) · [临界阶的极值树分类](lean/Wiener/PublishedBoundary.lean) |
-| 如何重跑形式化证明 | [Lean 说明](lean/README.md) · [本次本地验证日志](verification/lean.log) |
-| 如何独立复算数值 | [算法和运行说明](supplement/README.md) · [本次数值复核日志](verification/numerical.log) |
+| V6.1 正文与数学补充材料 | [英文 PDF](paper/manuscript.pdf) · [LaTeX 源码](paper/manuscript.tex) · [补充材料](paper/SUPPLEMENT.md) |
+| 新版解析证明 | [精确阈值](lean/Wiener/CompactThreshold.lean) · [阈值前区间](lean/Wiener/CompactInterval.lean) · [重入结论](lean/Wiener/CompactReentry.lean) |
+| 构建、公理、内核和依赖检查 | [Lean 说明](lean/README.md) · [公理日志](lean/evidence/Audit.log) · [内核重放](lean/evidence/leanchecker.log) · [依赖审计](lean/evidence/dependency-report.json) |
+| 独立数值复算 | [V6.1 复现说明](paper/README.md) · [原版回归工具](supplement/README.md) |
+| 初版论文 | [初版中文稿](paper/manuscript.zh-CN.md) · [原版 Lean 源码快照](https://github.com/YoumuKonpakuuz/wiener-threshold/tree/64cd2ec04a655cdb59813b5202a4750465ad6566) |
 
-本工程固定使用 Lean 4.28.0。安装 Lean 及其附带的 Lake，准备 Python 3.12 或 3.13 后，在仓库根目录运行以下命令。[Lean 安装说明](https://lean-lang.org/install/)
+本工程固定使用 Lean 4.28.0。准备 Lean、Lake 和 Python 3 后，从仓库根目录运行下面的命令。 [Lean 安装说明](https://lean-lang.org/install/)
 
 ~~~sh
 cd lean
 python verify.py
+lake env lean RouteAudit.lean
+python tools/audit_routes.py
 ~~~
 
-脚本会从源码构建，检查指定定理依赖的公理，再用 Lean 的内核检查器重放证明。主定理名为 `Wiener.Paper.exact_threshold`。如要核对数值，在单独的 Python 环境中从仓库根目录运行：
+新版精确阈值的声明为 `Wiener.CompactV6.exact_threshold_analytic`。回到仓库根目录可分别运行 V6.1 的两条数值复现轨道。
 
 ~~~sh
-cd supplement
-python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
-python verify.py
+python paper/verify.py --mode certificate
+python paper/verify.py --mode regression
 ~~~
 
-仓库包含上述两项检查的 [GitHub Actions 工作流](.github/workflows/verify.yml)。在 `paper/` 目录运行 `tectonic manuscript.tex` 可以重建英文 PDF。
+自动复验配置见 [GitHub Actions 工作流](.github/workflows/verify.yml)。安装 LuaLaTeX 及补充材料中列出的宏包后，从仓库根目录运行 `python paper/build_paper.py`，可在独立目录重编英文 PDF。
 
 ## 开放使用
 

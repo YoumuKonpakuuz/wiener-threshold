@@ -1,0 +1,11 @@
+POLYNOMIAL identities: 19475 half-integer samples, m=6..100
+GENERAL GAP: 215875 feasible minimal-order scalar tuples; m=6..60
+INTERVAL m=8: n=42..50; both parities; sample checks agree
+INTERVAL m=9: n=52..60; both parities; sample checks agree
+INTERVAL m=10: n=62..72; both parities; sample checks agree
+INTERVAL m=11: n=74..84; both parities; sample checks agree
+INTERVAL m=12: n=86..98; both parities; sample checks agree
+INTERVAL m=13: n=100..112; both parities; sample checks agree
+INTERVAL TOTAL: 76 independent DP cells, 190 distinct explicit candidates, no DP proof premise
+DIAMETER 75 analytic cut arithmetic: [(99, 148888, 148888), (100, 152662, 152662), (101, 156438, 156450)]
+ALL V5 INTERVAL DIAGNOSTICS PASSED; elapsed 9.044s
